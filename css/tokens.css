@@ -1,0 +1,104 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — Teoria das Cores Taca Bacon (v5)
+   Split-Toning Gastronômico:
+   - Luzes, destaques e apetite: Laranja Brioche Quente (#ed8911 / #ff8c1a)
+   - Sombras profundas apenas: Roxo-Berinjela muito suave e dessaturado (#0f0a16)
+   ========================================================================== */
+
+:root,
+[data-theme="taca-bacon"] {
+  /* Sombras profundas em roxo-berinjela bem suave e dessaturado (sem neon) */
+  --bg-page: #0f0a16;
+  --bg-surface: #161020;
+  --bg-elevated: #1e152a;
+  --bg-elevated-end: #130d1c;
+  --bg-footer: #0a0710;
+  --bg-rgb: 15, 10, 22;
+  --bg-modal-veil: rgba(10, 7, 16, 0.86);
+  --bg-drawer-veil: rgba(15, 10, 22, 0.95);
+
+  /* Textos quentes equilibrados com o laranja */
+  --creme: #f5ead8;
+  --creme-claro: #fff7eb;
+  --creme-fosco: #c8bdb0;
+  --text-primary: var(--creme);
+  --text-bright: var(--creme-claro);
+  --text-muted: var(--creme-fosco);
+
+  /* Papel Creme / Ticket & Comanda */
+  --papel: #f3e6d0;
+  --tinta: #1a1120;
+  --paper-base: var(--papel);
+  --paper-gradient: radial-gradient(120% 90% at 30% 20%, #fbf2e2 0%, #f1e2c8 55%, #e3cfae 100%);
+  --paper-inset-shadow: inset 0 0 38px rgba(120, 72, 24, 0.18);
+  --ink-dark: var(--tinta);
+
+  /* Acentos Laranja Brioche (cor protagonista de apetite e identidade) */
+  --accent-deep: #c45d05;
+  --accent-main: #ed8911;
+  --accent-vivid: #ff8c1a;
+  --accent-hover: #ffa53d;
+  --accent-ink: #160c04;
+  --accent-rgb: 237, 137, 17;
+  --accent-vivid-rgb: 255, 140, 26;
+  --whatsapp: #25d366;
+
+  /* Bordas & Divisórias */
+  --border-subtle: rgba(var(--accent-rgb), 0.22);
+  --border-accent: rgba(var(--accent-rgb), 0.38);
+  --border-strong: #ed8911;
+
+  /* Halos & Sombras */
+  --text-halo:
+    0 0 3px rgba(var(--bg-rgb), 0.95),
+    0 0 12px rgba(var(--bg-rgb), 0.84),
+    0 0 28px rgba(var(--bg-rgb), 0.65);
+  --shadow-ticket: 0 8px 18px rgba(6, 3, 12, 0.55);
+  --shadow-modal:
+    0 0 0 1px rgba(var(--accent-vivid-rgb), 0.22),
+    0 0 22px rgba(var(--accent-rgb), 0.28),
+    0 30px 60px rgba(6, 3, 12, 0.72);
+
+  /* Tipografia */
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ticket: 'Special Elite', 'Courier New', monospace;
+
+  /* Layout */
+  --container-max: 1240px;
+  --hud-height: 86px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --duration-fast: 180ms;
+  --duration-base: 340ms;
+}
+
+/* Tema Referência Original (American Bulls: Carvão + Ouro) */
+[data-theme="noir-gold"] {
+  --bg-page: #0d0c09;
+  --bg-surface: #15120d;
+  --bg-elevated: #19150e;
+  --bg-elevated-end: #110f0b;
+  --bg-footer: #0a0907;
+  --bg-rgb: 13, 12, 9;
+  --bg-modal-veil: rgba(6, 5, 4, 0.84);
+  --bg-drawer-veil: rgba(13, 12, 9, 0.94);
+
+  --creme: #f3e6d0;
+  --creme-claro: #fbf4e8;
+  --creme-fosco: #beb29d;
+  --tinta: #17120b;
+
+  --accent-deep: #ce8e1b;
+  --accent-main: #e2aa3d;
+  --accent-vivid: #f7bd19;
+  --accent-hover: #ffd04a;
+  --accent-ink: #17110a;
+  --accent-rgb: 226, 170, 61;
+  --accent-vivid-rgb: 247, 189, 25;
+  --border-strong: #c98c22;
+}

@@ -1,0 +1,71 @@
+{
+  "brand": {
+    "name": "Taca Bacon",
+    "shortTop": "TACA",
+    "shortBottom": "BACON",
+    "tagline": "TACA BACON: SE TEM BACON, A GENTE TACA!",
+    "heroEyebrow": "HAMBURGUERIA E ESPETARIA · UBERABA - MG",
+    "heroHeadline": "SENTIR O SABOR DA FELICIDADE, É VIVER UM SONHO A CADA MORDIDA.",
+    "heroSubtitle": "Hambúrgueres artesanais, dogões, combos, espetinhos na brasa, porções generosas e bebidas geladas feitos na hora.",
+    "heroImage": "assets/img/produtos-studio/hero-chapa.jpg",
+    "menuBackdropImage": "assets/img/produtos-studio/fundo-loja-roxo-blur.jpg",
+    "ratingScore": "5,0",
+    "ratingOutOf": "5",
+    "ratingCaption": "Nota máxima no Google (20 avaliações 5 estrelas) de clientes que sempre voltam pelo sabor artesanal.",
+    "theme": "taca-bacon"
+  },
+  "contact": {
+    "whatsappNumber": "553492438752",
+    "whatsappDefaultMessage": "Olá! Vim pelo site e gostaria de fazer um pedido.",
+    "delivery99Url": "https://oia.99app.com/dlp9/4LE3vT?share_media=WHATSAPP",
+    "instagramUrl": "https://instagram.com/taca_bacon_",
+    "facebookUrl": "https://www.facebook.com/",
+    "tiktokUrl": "https://www.tiktok.com/",
+    "googleProfileUrl": "https://share.google/fNfC8EXG9QukFEnpT",
+    "googleReviewUrl": "https://share.google/fNfC8EXG9QukFEnpT",
+    "googleMapsUrl": "https://share.google/fNfC8EXG9QukFEnpT"
+  },
+  "units": [
+    {
+      "id": "uberaba",
+      "name": "Taca Bacon — José Valim de Melo",
+      "shortName": "UBERABA",
+      "badge": "DELIVERY E RETIRADA NO LOCAL",
+      "address": "R. Nair de Castro Morais, 256 — José Valim de Melo, Uberaba - MG, 38037-845",
+      "phoneDisplay": "(34) 99243-8752",
+      "hours": "Terça a Domingo · 18h às 00h (Segunda: Fechado)",
+      "whatsapp": "553492438752",
+      "delivery99Url": "https://oia.99app.com/dlp9/4LE3vT?share_media=WHATSAPP",
+      "mapsUrl": "https://share.google/fNfC8EXG9QukFEnpT",
+      "reviewUrl": "https://share.google/fNfC8EXG9QukFEnpT"
+    }
+  ],
+  "highlights": [
+    {
+      "tag": "DESTAQUE 01",
+      "title": "BLEND ARTESANAL NA CHAPA",
+      "subtitle": "Carne selecionada · Bacon crocante",
+      "description": "Hambúrgueres selados em alta temperatura para garantir crosta saborosa, ponto suculento, queijo derretido e geleia de bacon artesanal.",
+      "ctaLabel": "VER HAMBÚRGUERES",
+      "targetCategory": "hamburgueres"
+    },
+    {
+      "tag": "DESTAQUE 02",
+      "title": "ESPETOS, DOGÕES & PORÇÕES",
+      "subtitle": "Chapa quente · Brasa · Porções generosas",
+      "description": "Da costela desfiada lentamente aos espetinhos na brasa, dogões completos e porções bem servidas para compartilhar no salão ou em casa.",
+      "ctaLabel": "VER PORÇÕES E ESPETOS",
+      "targetCategory": "espetinhos"
+    }
+  ],
+  "upsells": [
+    {
+      "price": "+ R$ 13",
+      "text": "Adicione batata frita crocante + maionese da casa"
+    },
+    {
+      "price": "+ R$ 16",
+      "text": "Turbine com carne e queijo em dobro"
+    }
+  ]
+}

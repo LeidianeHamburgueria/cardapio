@@ -1,0 +1,15 @@
+# Arquivos brutos de referência / estúdio não exibidos no site publicado
+arquivoshamburgueria/
+assets/img/burgers/
+assets/img/espetinhos/
+assets/img/pasteis/
+assets/img/porcoes/
+assets/img/produtos-studio/*.jpg
+!assets/img/produtos-studio/hero-chapa.jpg
+!assets/img/produtos-studio/fundo-loja-roxo-blur.jpg
+assets/img/logo/logo-taca-bacon.*
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+desktop.ini

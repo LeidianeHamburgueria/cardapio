@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="taca-bacon">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0a16">
+  <meta name="color-scheme" content="dark">
+  <title>Taca Bacon — Hambúrgueres Artesanais &amp; Cardápio Digital</title>
+  <meta name="description" content="Taca Bacon — burgers artesanais na chapa, dogões de costela, pastéis sequinhos e porções feitas para satisfazer.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Taca Bacon — Hambúrgueres Artesanais">
+  <meta property="og:description" content="Sentir o sabor da felicidade é viver um sonho a cada mordida. Confira nosso cardápio completo.">
+  <meta property="og:image" content="assets/img/produtos-studio/hero-chapa.jpg">
+
+  <link rel="icon" type="image/png" href="assets/img/logo/logo-sem-fundo.png">
+
+  <!-- Tipografia exata da referência: Anton (Display) + Manrope (UI/Texto) + Special Elite (Ticket/Comanda) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+
+  <!-- Arquitetura CSS Modular -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Textura sutil de grão cinematográfico -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Barra fina luminosa de progresso da rolagem -->
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+  <!-- Preloader temático ("Abrindo a cozinha") -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__core">
+      <div class="loader__orbit-wrap">
+        <div class="loader__orbit"></div>
+        <div class="loader__emblem">
+          <img src="assets/img/logo/logo-sem-fundo.png" alt="Taca Bacon" width="112" height="112">
+        </div>
+      </div>
+      <p class="loader__title">ABRINDO A COZINHA</p>
+      <p class="loader__sub">Carregando a experiência Taca Bacon</p>
+      <div class="loader__bar"><span class="loader__bar-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Header / HUD Fixo -->
+  <header class="hud" id="hud" data-hud aria-label="Navegação principal">
+    <div class="hud__left">
+      <a href="#inicio" class="hud__brand" aria-label="Taca Bacon — Voltar ao início">
+        <span class="hud__emblem">
+          <img src="assets/img/logo/logo-sem-fundo.png" alt="Logo Taca Bacon" width="92" height="78">
+        </span>
+        <span class="hud__wordmark">
+          <span class="hud__wordmark-top" data-brand-top>TACA</span>
+          <span class="hud__wordmark-bottom" data-brand-bottom>BACON</span>
+        </span>
+      </a>
+
+      <nav class="hud__nav" aria-label="Seções principais">
+        <a href="#cardapio" class="hud__link" data-nav-link="cardapio">CARDÁPIO</a>
+        <a href="#destaques" class="hud__link" data-nav-link="destaques">DESTAQUES</a>
+        <a href="#avaliacoes" class="hud__link" data-nav-link="avaliacoes">AVALIAÇÕES</a>
+      </nav>
+    </div>
+
+    <div class="hud__right">
+      <button type="button" class="hud__quicklist-btn" data-open-quicklist>
+        <span>LISTA RÁPIDA</span>
+        <span class="hud__arrow" aria-hidden="true">&rarr;</span>
+      </button>
+
+      <span class="hud__divider hud__divider--desktop" aria-hidden="true"></span>
+
+      <button type="button" class="hud__unit-btn" data-open-unit aria-label="Abrir unidade e formas de pedido">
+        <span class="hud__unit-label">UNIDADE</span>
+        <span class="hud__unit-value">
+          <span data-unit-short>UBERABA</span>
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.25 4.5L6 8.25L9.75 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+          </svg>
+        </span>
+      </button>
+
+      <span class="hud__divider" aria-hidden="true"></span>
+
+      <button type="button" class="hud__burger-btn" data-open-drawer aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ================================================================
+         SEÇÃO 1: HERO CINEMATOGRÁFICO (100vh)
+         ================================================================ -->
+    <section id="inicio" class="hero" aria-label="Apresentação Taca Bacon">
+      <div class="hero__media" aria-hidden="true">
+        <img class="hero__bg-img" src="assets/img/produtos-studio/hero-chapa.jpg" alt="" fetchpriority="high">
+        <div class="hero__steam hero__steam--a"></div>
+        <div class="hero__steam hero__steam--b"></div>
+        <div class="hero__embers" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hero__veil-left"></div>
+        <div class="hero__veil-bottom"></div>
+      </div>
+
+      <div class="hero__inner container">
+        <div class="hero__editorial">
+          <p class="eyebrow hero__eyebrow" data-hero-eyebrow>DESDE 2024 · HAMBURGUERIA ARTESANAL</p>
+          <h1 class="hero__title" data-hero-headline>
+            SENTIR O SABOR DA FELICIDADE, É VIVER UM SONHO A CADA MORDIDA.
+          </h1>
+
+          <div class="star-divider hero__stars" aria-hidden="true">
+            <span class="star-divider__line"></span>
+            <span class="star-divider__stars">★ ★ ★ ★ ★</span>
+            <span class="star-divider__line"></span>
+          </div>
+
+          <p class="hero__subtitle" data-hero-subtitle>
+            Burgers artesanais na chapa, dogões de costela, pastéis sequinhos e porções generosas feitos na hora.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#cardapio" class="hero__link-cta">
+              <span>VER BURGERS</span>
+              <span class="hero__link-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <button type="button" class="btn-cta" data-open-unit>
+              PEÇA AGORA
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <div class="hero__shortcuts">
+          <a href="#avaliacoes" class="hero__shortcut">Avaliar</a>
+          <span class="hero__shortcut-sep" aria-hidden="true">|</span>
+          <button type="button" class="hero__shortcut" data-open-unit>Como chegar</button>
+          <span class="hero__shortcut-sep" aria-hidden="true">|</span>
+          <a href="#" class="hero__shortcut hero__shortcut--wa" data-whatsapp-link target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.47-8.41ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.46-4.44 9.88-9.9 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        <a href="#cardapio" class="hero__scroll-cue" aria-label="Rolar para o cardápio">
+          <span class="hero__mouse" aria-hidden="true">
+            <span class="hero__mouse-dot"></span>
+          </span>
+          <span class="hero__scroll-text">ROLE PARA DESCOBRIR</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SEÇÃO 2: CARDÁPIO DUAL RESPONSIVO (Fiel ao American Bulls!)
+         • Tela Larga (width/height >= 1): Palco Desktop 100dvh em destaque (1 item por vez + régua 11 traços + < >)
+         • Tela Estreita / Mobile (width/height < 1): Lista vertical rolável com barra sticky de categorias
+         ================================================================ -->
+    <section id="cardapio" class="menu-hub" aria-label="Cardápio Taca Bacon">
+      <!-- MODO 1 — TELA LARGA (PALCO 100dvh EM DESTAQUE) -->
+      <div class="stage-track-outer" id="trilho-desktop" data-stage-track>
+        <div class="stage-viewport" id="palco-desktop" data-stage-viewport>
+          <!-- Fundo fixo da loja em perspectiva frontal de mesa -->
+          <div class="stage-bg" aria-hidden="true">
+            <img src="assets/img/produtos-studio/fundo-loja-roxo-blur.jpg" alt="" class="stage-bg__img">
+            <div class="stage-bg__scrim"></div>
+          </div>
+
+          <!-- Véu suave para saltos longos de categoria ou Lista Rápida -->
+          <div class="stage-jump-veil" data-stage-veil aria-hidden="true"></div>
+
+          <!-- Topo Esquerdo: Categoria Ativa + Botão CATEGORIA X DE 6 v + Aviso da Categoria -->
+          <div class="stage-cat-hud" data-stage-cat-hud>
+            <p class="stage-cat-hud__name" data-stage-cat-name>★ HAMBÚRGUERES ★</p>
+            <span class="stage-cat-hud__dots" aria-hidden="true"></span>
+            <button type="button" class="stage-cat-hud__trigger" data-open-cat-overlay aria-expanded="false">
+              <span data-stage-cat-counter>CATEGORIA 1 DE 7</span>
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.25 4.25L6 8L9.75 4.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <button type="button" class="stage-cat-hud__quicklist" data-open-quicklist>
+              <span>LISTA RÁPIDA DE PREÇOS</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <div class="stage-cat-hud__notice" data-stage-notice hidden>
+              <strong data-stage-notice-title></strong>
+              <span data-stage-notice-text></span>
+            </div>
+            <div class="stage-cat-hud__badge" data-stage-badge></div>
+          </div>
+
+          <!-- Centro: Vitrine Cinematográfica do Produto Ativo (1 por vez sobre a mesa) -->
+          <div class="stage-mesa" data-stage-mesa></div>
+
+          <!-- Base Esquerda: Nome, Descrição e Preço com entrada escalonada -->
+          <div class="stage-info" data-stage-info>
+            <h2 class="stage-info__name"><span class="stage-info__name-inner" data-stage-name></span></h2>
+            <p class="stage-info__desc" data-stage-desc></p>
+            <div class="stage-info__price-row">
+              <div class="cl-card__preco stage-info__price" data-stage-price></div>
+              <span class="cl-card__medida stage-info__measure" data-stage-measure></span>
+            </div>
+          </div>
+
+          <!-- Base Centro: Setas Circulares < > -->
+          <div class="stage-arrows" aria-label="Navegar entre itens">
+            <button type="button" class="stage-arrow-btn" data-stage-prev aria-label="Item anterior">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <button type="button" class="stage-arrow-btn" data-stage-next aria-label="Próximo item">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Base Direita: Ticket Serrilhado VER DETALHES -->
+          <div class="stage-cta-wrap">
+            <button type="button" class="btn-ticket stage-detail-btn" data-stage-detail>
+              <span class="btn-ticket__body">VER DETALHES</span>
+              <span class="btn-ticket__stub" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <!-- Lateral Direita: Régua Vertical de 11 Traços Visíveis (fiel ao American Bulls!) -->
+          <aside class="hud-regua" data-scroll-ruler aria-label="Indicador de progresso do cardápio">
+            <span class="regua-n">N°</span>
+            <div class="regua-num"><strong data-ruler-current>01</strong></div>
+            <span class="regua-barra" aria-hidden="true"></span>
+            <div class="regua-tracos" data-ruler-ticks role="tablist" aria-label="Progresso do cardápio"></div>
+            <span class="regua-total" data-ruler-total>51</span>
+          </aside>
+        </div>
+      </div>
+
+      <!-- MODO 2 — TELA ESTREITA / MOBILE (LISTA VERTICAL COM PÍLULAS STICKY) -->
+      <div class="list-mode-shell" data-list-shell>
+        <!-- Fundo fixo/sticky baseado na loja real da Taca Bacon -->
+        <div class="menu-backdrop" aria-hidden="true">
+          <img
+            class="menu-backdrop__img"
+            src="assets/img/produtos-studio/fundo-loja-roxo-blur.jpg"
+            alt=""
+          >
+          <div class="menu-backdrop__scrim"></div>
+        </div>
+
+        <!-- Conteúdo do cardápio em lista vertical individual -->
+        <div class="cl-wrap" id="cardapio-lista" data-menu-list>
+          <div class="cl-topo container">
+            <p class="cl-topo-eyebrow">★ ★ ★ <span data-unit-banner>TACA BACON</span> ★ ★ ★</p>
+            <h2 class="cl-topo-titulo">NOSSO <span>CARDÁPIO</span></h2>
+            <div class="star-divider cl-topo-stars" aria-hidden="true">
+              <span class="star-divider__line"></span>
+              <span class="star-divider__stars">★ ★ ★</span>
+              <span class="star-divider__line"></span>
+            </div>
+          </div>
+
+          <!-- Barra Sticky Horizontal de Categorias + Lista Rápida -->
+          <div class="cl-barra" data-sticky-bar>
+            <div class="cl-barra__inner">
+              <div class="cl-pills" data-category-pills role="tablist" aria-label="Categorias do cardápio"></div>
+              <button type="button" class="cl-barra__quick" data-open-quicklist>
+                <span class="cl-barra__quick-top">LISTA</span>
+                <span class="cl-barra__quick-bottom">RÁPIDA <em aria-hidden="true">&rarr;</em></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Produtos individuais em coluna única centralizada -->
+          <div class="cl-conteudo" data-menu-chapters></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SEÇÃO 2B: ADICIONAIS EM LISTA (Visível no modo Tela Larga / Desktop, logo após o cardápio)
+         ================================================================ -->
+    <section id="adicionais-desktop" class="depois-sec addons-desktop-sec" aria-label="Adicionais do Cardápio" data-desktop-addons>
+      <div class="container addons-desktop__wrap">
+        <div class="sec-head reveal-head">
+          <p class="eyebrow">CATEGORIA 08 · TURBINE SEU LANCHE</p>
+          <h2 class="sec-title">ADICIONAIS</h2>
+          <div class="star-divider cl-cap-stars" aria-hidden="true">
+            <span class="star-divider__line"></span>
+            <span class="star-divider__stars">★ ★ ★</span>
+            <span class="star-divider__line"></span>
+          </div>
+          <div class="cl-notice-pill addons-desktop__notice">
+            <strong>★ MONTE DO SEU JEITO</strong> Todos os ingredientes dos nossos hambúrgueres disponíveis como adicional para turbinar seu pedido.
+          </div>
+        </div>
+        <div class="addons-desktop__body" data-desktop-addons-body></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SEÇÃO 3: DESTAQUES / PREMIAÇÕES (2 Colunas estilo Ticket Escuro)
+         ================================================================ -->
+    <section id="destaques" class="depois-sec awards-sec" aria-label="Destaques da Casa">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">PADRÃO DE COZINHA · FEITO NA HORA</p>
+          <h2 class="sec-title">NOSSOS DIFERENCIAIS</h2>
+        </div>
+
+        <div class="awards-grid" data-highlights-grid></div>
+
+        <p class="awards-quote reveal">
+          Nosso maior prêmio? <span>Você voltar sempre.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SEÇÃO 4: AVALIAÇÕES (Nota 4,9/5 + Selos + Ticket Google)
+         ================================================================ -->
+    <section id="avaliacoes" class="depois-sec reviews-sec" aria-label="Avaliações dos Clientes">
+      <div class="container reviews-box reveal">
+        <p class="eyebrow">QUEM PROVA, RECOMENDA</p>
+        <div class="reviews-score">
+          <strong data-rating-score>5,0</strong><span>/<span data-rating-max>5</span></span>
+        </div>
+        <div class="reviews-stars" aria-label="Cinco estrelas">★ ★ ★ ★ ★</div>
+        <p class="reviews-caption" data-rating-caption>
+          Nota máxima no Google (20 avaliações 5 estrelas) de clientes que sempre voltam pelo sabor artesanal.
+        </p>
+
+        <div class="reviews-platforms" aria-label="Plataformas de avaliação e pedido">
+          <a href="#" class="platform-pill platform-pill--link" data-99-link target="_blank" rel="noopener noreferrer">99Food</a>
+          <a href="#" class="platform-pill platform-pill--link" data-google-link target="_blank" rel="noopener noreferrer">Google</a>
+          <a href="#" class="platform-pill platform-pill--link" data-whatsapp-link target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+
+        <a href="#" class="btn-ticket" data-review-link target="_blank" rel="noopener noreferrer">
+          <span class="btn-ticket__body">VER E AVALIAR NO GOOGLE</span>
+          <span class="btn-ticket__stub" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SEÇÃO 5: FECHAMENTO (Fiel ao screenshot final_step_119.png!)
+         ================================================================ -->
+    <section class="depois-sec fecho" aria-label="Chamada final">
+      <div class="container fecho__inner reveal">
+        <h2 class="fecho__title">
+          PRONTO PARA ESCOLHER?<br>
+          SEU PRÓXIMO FAVORITO ESTÁ AQUI.
+        </h2>
+
+        <div class="star-divider fecho__stars" aria-hidden="true">
+          <span class="star-divider__line"></span>
+          <span class="star-divider__stars">★ ★ ★</span>
+          <span class="star-divider__line"></span>
+        </div>
+
+        <p class="fecho__sub">Encontre o lanche que vai fazer você querer voltar.</p>
+
+        <a href="#inicio" class="btn-ticket btn-ticket--gold fecho__home-ticket">
+          <span class="btn-ticket__body">HOME</span>
+          <span class="btn-ticket__stub" aria-hidden="true">&uarr;</span>
+        </a>
+
+        <nav class="fecho__links" aria-label="Atalhos rápidos">
+          <a href="#destaques" class="fecho__shortcut">DESTAQUES <span>&rarr;</span></a>
+          <a href="#cardapio" class="fecho__shortcut">CARDÁPIO <span>&rarr;</span></a>
+          <a href="#cardapio" class="fecho__shortcut" data-jump-category="combos">COMBOS <span>&rarr;</span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       RODAPÉ (Fiel ao screenshot final_step_119.png!)
+       ================================================================ -->
+  <footer id="contato" class="rodape">
+    <div class="container rodape__grid">
+      <div class="rodape__brand">
+        <span class="rodape__logo-free">
+          <img src="assets/img/logo/logo-sem-fundo.png" alt="Logo Taca Bacon" width="146" height="120">
+        </span>
+      </div>
+
+      <p class="rodape__frase" data-footer-tagline>INGREDIENTES REAIS. SABOR DE VERDADE.</p>
+
+      <div class="rodape__socials" aria-label="Redes sociais">
+        <a href="#" class="social-circle" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="#" class="social-circle" data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1Z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-circle" data-social="tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46M14 4c.8 2.2 2.6 3.7 5 4"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="rodape__meta">
+        <p>&copy; 2026 Taca Bacon</p>
+        <a href="#" class="rodape__address" data-google-link target="_blank" rel="noopener noreferrer">
+          <span data-footer-address>R. Nair de Castro Morais, 256 · Uberaba - MG</span>
+        </a>
+        <button type="button" class="rodape__privacy" data-open-privacy>Política de privacidade</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       OVERLAYS: GAVETA LATERAL + MODAIS (DETALHES TICKET, LISTA RÁPIDA, UNIDADE)
+       ================================================================ -->
+  <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+  <aside class="drawer" id="drawer" data-drawer aria-hidden="true" aria-label="Menu lateral">
+    <div class="drawer__head">
+      <span class="drawer__brand">TACA BACON</span>
+      <button type="button" class="icon-close" data-close-drawer aria-label="Fechar menu">&times;</button>
+    </div>
+
+    <nav class="drawer__nav" aria-label="Links do menu lateral">
+      <a href="#inicio" class="drawer__item" data-drawer-link><span>01</span> INÍCIO</a>
+      <a href="#cardapio" class="drawer__item" data-drawer-link><span>02</span> CARDÁPIO</a>
+      <button type="button" class="drawer__item" data-drawer-quicklist><span>03</span> LISTA RÁPIDA</button>
+      <a href="#destaques" class="drawer__item" data-drawer-link><span>04</span> DESTAQUES</a>
+      <a href="#avaliacoes" class="drawer__item" data-drawer-link><span>05</span> AVALIAÇÕES</a>
+      <div class="drawer__accordion">
+        <button type="button" class="drawer__item drawer__item--toggle" data-drawer-address-toggle aria-expanded="false">
+          <span>06</span> ENDEREÇO
+          <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.25 4.5L6 8.25L9.75 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+          </svg>
+        </button>
+        <div class="drawer__address-body" data-drawer-address-body hidden></div>
+      </div>
+    </nav>
+
+    <div class="drawer__footer">
+      <a href="#" class="btn-cta drawer__wa-btn" data-whatsapp-link target="_blank" rel="noopener noreferrer">
+        PEDIR PELO WHATSAPP
+      </a>
+      <a href="#" class="drawer__ig-link" data-social="instagram" target="_blank" rel="noopener noreferrer">
+        SEGUIR NO INSTAGRAM &rarr;
+      </a>
+    </div>
+  </aside>
+
+  <!-- Overlay de Categorias do Palco Desktop (SEÇÕES — estilo American Bulls) -->
+  <div class="cat-overlay" id="lista-categorias" data-cat-overlay hidden role="dialog" aria-modal="true" aria-labelledby="cat-overlay-title">
+    <div class="cat-overlay__panel">
+      <div class="cat-overlay__head">
+        <h3 class="cat-overlay__title" id="cat-overlay-title">SEÇÕES</h3>
+        <button type="button" class="icon-close" data-close-cat-overlay aria-label="Fechar seções">&times;</button>
+      </div>
+      <div class="cat-overlay__list" data-cat-overlay-list></div>
+    </div>
+  </div>
+
+  <!-- Modal 1: Ticket de Detalhes do Produto -->
+  <div class="modal-veil" data-modal="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-ticket">
+      <button type="button" class="icon-close modal-ticket__close" data-close-modal aria-label="Fechar detalhes">&times;</button>
+      <div class="modal-ticket__top" data-detail-media></div>
+      <div class="modal-ticket__paper">
+        <div class="modal-ticket__header">
+          <p class="modal-ticket__cat" data-detail-cat></p>
+          <h3 class="modal-ticket__title" id="detail-title" data-detail-title></h3>
+        </div>
+        <p class="modal-ticket__desc" data-detail-desc></p>
+        <div class="modal-ticket__variants" data-detail-variants hidden></div>
+        <div class="modal-ticket__price-bar">
+          <strong class="modal-ticket__price" data-detail-price></strong>
+          <span class="modal-ticket__measure" data-detail-measure></span>
+        </div>
+        <a href="#" class="modal-ticket__wa" data-detail-wa target="_blank" rel="noopener noreferrer">
+          PEDIR ESTE ITEM NO WHATSAPP &rarr;
+        </a>
+        <a href="#" class="modal-ticket__99" data-detail-99 target="_blank" rel="noopener noreferrer">
+          OU PEDIR PELA 99FOOD &rarr;
+        </a>
+        <div class="modal-ticket__stub">★ ★ SEU PEDIDO COMEÇA AQUI ★ ★</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Lista Rápida (Comanda estilo Papel Creme) -->
+  <div class="modal-veil" data-modal="quicklist" hidden role="dialog" aria-modal="true" aria-labelledby="quicklist-title">
+    <div class="modal-receipt">
+      <div class="modal-receipt__inner">
+        <div class="modal-receipt__head">
+          <div>
+            <p class="modal-receipt__eyebrow">COMANDA COMPLETA · TACA BACON</p>
+            <h3 class="modal-receipt__title" id="quicklist-title">LISTA RÁPIDA</h3>
+          </div>
+          <button type="button" class="icon-close icon-close--dark" data-close-modal aria-label="Fechar lista rápida">&times;</button>
+        </div>
+
+        <label class="modal-receipt__search">
+          <span class="sr-only">Filtrar itens da comanda</span>
+          <input type="search" placeholder="Buscar lanche, pastel, porção ou ingrediente..." data-quicklist-search>
+        </label>
+
+        <div class="modal-receipt__body" data-quicklist-body></div>
+
+        <p class="modal-receipt__foot">Toque em qualquer item para ir direto até ele no cardápio</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Unidade & Pedir Agora -->
+  <div class="modal-veil" data-modal="unit" hidden role="dialog" aria-modal="true" aria-labelledby="unit-title">
+    <div class="modal-unit">
+      <div class="modal-unit__head">
+        <div>
+          <p class="eyebrow">FAÇA SEU PEDIDO</p>
+          <h3 class="modal-unit__title" id="unit-title">COMO PREFERE PEDIR?</h3>
+        </div>
+        <button type="button" class="icon-close" data-close-modal aria-label="Fechar janela de pedido">&times;</button>
+      </div>
+      <div class="modal-unit__body" data-unit-body></div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Política de Privacidade -->
+  <div class="modal-veil" data-modal="privacy" hidden role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="modal-unit modal-unit--compact">
+      <div class="modal-unit__head">
+        <div>
+          <p class="eyebrow">INFORMAÇÕES LEGAIS</p>
+          <h3 class="modal-unit__title" id="privacy-title">POLÍTICA DE PRIVACIDADE</h3>
+        </div>
+        <button type="button" class="icon-close" data-close-modal aria-label="Fechar política">&times;</button>
+      </div>
+      <div class="modal-privacy__text">
+        <p>Este cardápio digital da <strong>Taca Bacon</strong> não coleta dados bancários nem realiza rastreamento invasivo. Ao clicar nos links de pedido (WhatsApp ou 99Food) ou rota (Google), você é redirecionado diretamente para o canal oficial escolhido.</p>
+        <p>Para dúvidas ou pedidos, entre em contato diretamente pelo nosso WhatsApp oficial.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts Modulares (funcionam tanto em servidor HTTP quanto abrindo index.html direto no Windows) -->
+  <script defer src="data/dados-fallback.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/modals.js"></script>
+  <script defer src="js/menu.js"></script>
+  <script defer src="js/interactions.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+/* ==========================================================================
+   ANIMAÇÕES & VFX — Keyframes fiéis ao American Bulls adaptados à Taca Bacon
+   ========================================================================== */
+
+@property --giro {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Barra fina luminosa de progresso da rolagem */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 42;
+  pointer-events: none;
+  background: linear-gradient(90deg, #b85604 0%, #ed8911 55%, #ffad42 100%);
+  box-shadow: 0 0 12px rgba(var(--accent-vivid-rgb), 0.72);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+  will-change: transform;
+}
+
+.scroll-progress.is-active {
+  opacity: 1;
+}
+
+/* Textura cinematográfica de grão de filme (SVG noise inline sem arquivo externo) */
+.film-grain {
+  position: fixed;
+  inset: -40px;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: grao 0.9s steps(1) infinite;
+}
+
+@keyframes grao {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-12px, 8px); }
+  50%  { transform: translate(10px, -10px); }
+  75%  { transform: translate(-8px, -14px); }
+  100% { transform: translate(6px, 12px); }
+}
+
+/* Preloader */
+@keyframes loader-float-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes loader-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loader-progress {
+  from { transform: scaleX(0.08); }
+  to   { transform: scaleX(1); }
+}
+
+/* Hero ambiente Ken Burns */
+@keyframes hero-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.07); }
+}
+
+/* Entrada coreografada do Hero após o Preloader */
+.hero__eyebrow,
+.hero__title,
+.hero__stars,
+.hero__subtitle,
+.hero__actions,
+.hero__footer {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero__stars .star-divider__line {
+  transform: scaleX(0);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
+}
+
+.hero__stars .star-divider__line:first-child { transform-origin: right center; }
+.hero__stars .star-divider__line:last-child  { transform-origin: left center; }
+
+body.is-ready .hero__eyebrow  { opacity: 1; transform: translateY(0); transition-delay: 40ms; }
+body.is-ready .hero__title    { opacity: 1; transform: translateY(0); transition-delay: 120ms; }
+body.is-ready .hero__stars    { opacity: 1; transform: translateY(0); transition-delay: 210ms; }
+body.is-ready .hero__stars .star-divider__line { transform: scaleX(1); }
+body.is-ready .hero__subtitle { opacity: 1; transform: translateY(0); transition-delay: 290ms; }
+body.is-ready .hero__actions  { opacity: 1; transform: translateY(0); transition-delay: 370ms; }
+body.is-ready .hero__footer   { opacity: 1; transform: translateY(0); transition-delay: 450ms; }
+
+/* Brasas vivas subindo suavemente sobre a chapa no Hero (GPU-only) */
+.hero__embers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__embers span {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe4a8 0%, #ff8c1a 58%, rgba(255, 140, 26, 0) 100%);
+  box-shadow: 0 0 10px rgba(255, 140, 26, 0.85);
+  opacity: 0;
+  animation: ember-rise var(--dur, 7s) ease-in var(--delay, 0s) infinite;
+}
+
+.hero__embers span:nth-child(1) { left: 56%; --dur: 6.2s; --delay: 0.2s; --drift: 18px; width: 3px; height: 3px; }
+.hero__embers span:nth-child(2) { left: 64%; --dur: 7.8s; --delay: 1.5s; --drift: -22px; width: 5px; height: 5px; }
+.hero__embers span:nth-child(3) { left: 71%; --dur: 5.9s; --delay: 0.9s; --drift: 14px; width: 3.5px; height: 3.5px; }
+.hero__embers span:nth-child(4) { left: 78%; --dur: 8.4s; --delay: 2.3s; --drift: -16px; width: 4px; height: 4px; }
+.hero__embers span:nth-child(5) { left: 85%; --dur: 6.8s; --delay: 3.1s; --drift: 20px; width: 3px; height: 3px; }
+.hero__embers span:nth-child(6) { left: 61%; --dur: 9.1s; --delay: 4.0s; --drift: -12px; width: 4.5px; height: 4.5px; }
+.hero__embers span:nth-child(7) { left: 74%; --dur: 7.1s; --delay: 2.8s; --drift: 24px; width: 3px; height: 3px; }
+.hero__embers span:nth-child(8) { left: 90%; --dur: 6.5s; --delay: 1.1s; --drift: -18px; width: 4px; height: 4px; }
+
+@keyframes ember-rise {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.7); }
+  14%  { opacity: 0.85; }
+  72%  { opacity: 0.52; }
+  100% { opacity: 0; transform: translate3d(var(--drift, 16px), -68vh, 0) scale(0.25); }
+}
+
+/* Respiração sutil do produto em destaque no Palco Desktop */
+@keyframes stage-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -5px, 0); }
+}
+
+/* Micro-roll vertical do contador N° na régua e refresh de categoria */
+@keyframes regua-tick-roll {
+  0%   { opacity: 0.25; transform: translateY(38%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.regua-num strong.is-tick {
+  animation: regua-tick-roll 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hud-cat-pop {
+  0%   { opacity: 0.3; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.stage-cat-hud__name.is-pop {
+  animation: hud-cat-pop 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cascata suave nos itens da Gaveta Mobile ao abrir */
+.drawer .drawer__item {
+  opacity: 0;
+  transform: translateX(18px);
+  transition:
+    opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.drawer.is-open .drawer__item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.drawer.is-open .drawer__nav > :nth-child(1) { transition-delay: 50ms; }
+.drawer.is-open .drawer__nav > :nth-child(2) { transition-delay: 95ms; }
+.drawer.is-open .drawer__nav > :nth-child(3) { transition-delay: 140ms; }
+.drawer.is-open .drawer__nav > :nth-child(4) { transition-delay: 185ms; }
+.drawer.is-open .drawer__nav > :nth-child(5) { transition-delay: 230ms; }
+.drawer.is-open .drawer__nav > :nth-child(6) .drawer__item { transition-delay: 275ms; }
+
+/* Cascata elegante nos cards de Destaques */
+.awards-grid .award-card:nth-child(2) {
+  transition-delay: 130ms;
+}
+
+/* Fumaça viva subindo (VFX sem imagem pesada) */
+.hero__steam,
+.stage__steam {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(30px);
+  background: radial-gradient(circle, rgba(255, 247, 235, 0.14) 0%, rgba(255, 247, 235, 0) 70%);
+}
+
+.hero__steam--a {
+  width: 240px;
+  height: 240px;
+  right: 18%;
+  bottom: 24%;
+  animation: fumaca-sobe 9s ease-in-out infinite;
+}
+
+.hero__steam--b {
+  width: 190px;
+  height: 190px;
+  right: 28%;
+  bottom: 18%;
+  animation: fumaca-balanca 13s ease-in-out infinite;
+}
+
+.stage__steam--1 {
+  width: 190px;
+  height: 190px;
+  top: -8%;
+  left: 24%;
+  z-index: 3;
+  animation: fumaca-sobe 9s ease-in-out infinite;
+}
+
+.stage__steam--2 {
+  width: 155px;
+  height: 155px;
+  top: -4%;
+  right: 22%;
+  z-index: 3;
+  animation: fumaca-balanca 12s ease-in-out infinite;
+}
+
+.stage__steam.is-hidden {
+  display: none;
+}
+
+@keyframes fumaca-sobe {
+  0%   { opacity: 0; transform: translateY(28px) scale(0.85); }
+  35%  { opacity: 0.72; }
+  75%  { opacity: 0.45; }
+  100% { opacity: 0; transform: translateY(-64px) scale(1.25); }
+}
+
+@keyframes fumaca-balanca {
+  0%   { opacity: 0; transform: translate(0, 22px) scale(0.82); }
+  40%  { opacity: 0.55; transform: translate(16px, -18px) scale(1.05); }
+  100% { opacity: 0; transform: translate(-14px, -70px) scale(1.25); }
+}
+
+/* Borda elétrica giratória para itens NOVIDADE */
+@keyframes borda-viva {
+  to { --giro: 360deg; }
+}
+
+/* Anel orbital decorativo ao lado do produto (inspirado na foto de referência) */
+@keyframes orbita-sutil {
+  to { transform: rotate(360deg); }
+}
+
+/* Indicador de mouse no Hero */
+@keyframes rolar-ponto {
+  0%, 100% { transform: translateY(0); opacity: 0.95; }
+  50%      { transform: translateY(8px); opacity: 0.3; }
+}
+
+/* Microinteração de rasgar canhoto do ticket */
+@keyframes ticket-aperta {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+@keyframes rasgo-canhoto {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  45%  { transform: translate(8px, 3px) rotate(6deg); opacity: 0.92; }
+  100% { transform: translate(22px, 12px) rotate(16deg); opacity: 0; }
+}
+
+/* Modal entrada suave tipo cinema */
+@keyframes modal-pop {
+  from { opacity: 0; transform: translateY(18px) scale(0.965); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes veil-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-veil:not([hidden]),
+.drawer-backdrop:not([hidden]) {
+  animation: veil-fade 0.24s ease-out both;
+}
+
+/* Pulso laranja ao pular da Lista Rápida */
+@keyframes item-alvo-pulso {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--accent-vivid-rgb), 0.55); background: rgba(var(--accent-vivid-rgb), 0.12); }
+  70%  { box-shadow: 0 0 0 14px rgba(var(--accent-vivid-rgb), 0); background: rgba(var(--accent-vivid-rgb), 0.04); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--accent-vivid-rgb), 0); background: transparent; }
+}
+
+/* ==========================================================================
+   REVELAÇÃO SUAVE NO SCROLL (Fade-In + Subida Editorial — inspirado American Bulls)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.64s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Cabeçalhos de categoria com subida coreografada em cascata */
+.reveal-head .cl-cap-num,
+.reveal-head .cl-cap-titulo,
+.reveal-head .cl-cap-stars,
+.reveal-head .cl-notice-pill,
+.reveal-head .cl-subhead {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-head.is-visible .cl-cap-num     { opacity: 1; transform: translateY(0); transition-delay: 0ms;   will-change: auto; }
+.reveal-head.is-visible .cl-cap-titulo  { opacity: 1; transform: translateY(0); transition-delay: 75ms;  will-change: auto; }
+.reveal-head.is-visible .cl-cap-stars   { opacity: 1; transform: translateY(0); transition-delay: 145ms; will-change: auto; }
+.reveal-head.is-visible .cl-notice-pill { opacity: 1; transform: translateY(0); transition-delay: 195ms; will-change: auto; }
+.reveal-head.is-visible .cl-subhead     { opacity: 1; transform: translateY(0); transition-delay: 230ms; will-change: auto; }
+
+/* Produtos individuais: palco + fio + título + descrição + preço/ticket em subida suave */
+.reveal-card .showcase-card__stage {
+  opacity: 0;
+  transform: translateY(36px) scale(0.965);
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.84s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-card .showcase-card__body::before {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 90ms,
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 90ms;
+}
+
+.reveal-card .showcase-card__nome,
+.reveal-card .showcase-card__desc,
+.reveal-card .showcase-card__foot {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.66s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.74s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-card.is-revealed .showcase-card__stage {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 0ms;
+  will-change: auto;
+}
+
+.reveal-card.is-revealed .showcase-card__body::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.reveal-card.is-revealed .showcase-card__nome {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 110ms;
+  will-change: auto;
+}
+
+.reveal-card.is-revealed .showcase-card__desc {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 190ms;
+  will-change: auto;
+}
+
+.reveal-card.is-revealed .showcase-card__foot {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 265ms;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .film-grain,
+  .hero__embers { display: none; }
+  .hero__eyebrow,
+  .hero__title,
+  .hero__stars,
+  .hero__stars .star-divider__line,
+  .hero__subtitle,
+  .hero__actions,
+  .hero__footer,
+  .drawer .drawer__item,
+  .reveal,
+  .reveal-head .cl-cap-num,
+  .reveal-head .cl-cap-titulo,
+  .reveal-head .cl-cap-stars,
+  .reveal-head .cl-notice-pill,
+  .reveal-head .cl-subhead,
+  .reveal-card .showcase-card__stage,
+  .reveal-card .showcase-card__body::before,
+  .reveal-card .showcase-card__nome,
+  .reveal-card .showcase-card__desc,
+  .reveal-card .showcase-card__foot {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
