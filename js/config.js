@@ -62,7 +62,10 @@ window.TacaApp = window.TacaApp || {};
 
   function formatPriceRange(item) {
     if (item && Array.isArray(item.variants) && item.variants.length > 1) {
-      const prices = item.variants.map((v) => Number(v.price)).filter((n) => !Number.isNaN(n));
+      const prices = item.variants
+        .filter((v) => v.price !== null && v.price !== undefined && v.price !== '')
+        .map((v) => Number(v.price))
+        .filter((n) => !Number.isNaN(n));
       if (prices.length) {
         const min = Math.min(...prices);
         const max = Math.max(...prices);

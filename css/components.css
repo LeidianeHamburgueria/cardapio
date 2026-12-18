@@ -171,6 +171,7 @@
   width: 78px;
   height: 78px;
   border-radius: 50%;
+  overflow: hidden;
   display: grid;
   place-items: center;
   text-align: center;
@@ -180,29 +181,39 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-vivid);
-  background: rgba(var(--bg-rgb), 0.94);
-  box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.38);
+  background: rgba(var(--bg-rgb), 0.96);
+  box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.4);
 }
 
 .badge-new::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: 0;
   border-radius: 50%;
-  padding: 2.5px;
   background: conic-gradient(
     from var(--giro),
-    rgba(var(--accent-rgb), 0.15) 0deg,
+    rgba(var(--accent-rgb), 0.16) 0deg,
     rgba(255, 210, 150, 0.98) 60deg,
-    rgba(var(--accent-vivid-rgb), 0.82) 120deg,
-    rgba(var(--accent-rgb), 0.15) 240deg,
-    rgba(255, 210, 150, 0.9) 320deg,
-    rgba(var(--accent-rgb), 0.15) 360deg
+    rgba(var(--accent-vivid-rgb), 0.85) 120deg,
+    rgba(var(--accent-rgb), 0.16) 240deg,
+    rgba(255, 210, 150, 0.92) 320deg,
+    rgba(var(--accent-rgb), 0.16) 360deg
   );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
   animation: borda-viva 2.4s linear infinite;
+}
+
+.badge-new::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  background: rgba(var(--bg-rgb), 0.96);
+  z-index: 1;
+}
+
+.badge-new span {
+  position: relative;
+  z-index: 2;
 }
 
 .badge-champion {
@@ -295,11 +306,66 @@
 }
 
 @media (max-width: 639px) {
+  .showcase-card {
+    padding-block: 1.45rem;
+    gap: 0.65rem;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 460px;
+  }
+
+  .showcase-card__media {
+    min-height: 195px;
+    padding: 0.2rem 0 0.1rem;
+  }
+
+  .showcase-card__media img {
+    max-height: clamp(210px, 32dvh, 275px);
+    max-width: min(94%, 340px);
+  }
+
+  .showcase-card__body {
+    padding-top: 0.8rem;
+    gap: 0.38rem;
+  }
+
+  .showcase-card__nome {
+    font-size: clamp(1.75rem, 6.8vw, 2.2rem);
+  }
+
+  .showcase-card__desc {
+    font-size: 0.88rem;
+    line-height: 1.48;
+  }
+
+  .showcase-card__foot {
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+  }
+
+  .cl-card__preco {
+    font-size: clamp(2.15rem, 7.6vw, 2.6rem);
+  }
+
   .showcase-card__stage .cl-card__badge {
     top: 0.2rem;
     right: 0.2rem;
-    transform: scale(0.84);
+    transform: scale(0.82);
     transform-origin: top right;
+  }
+
+  .addon-row {
+    padding: 0.92rem 1.05rem;
+    gap: 0.65rem;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 96px;
+  }
+
+  .addon-row__nome {
+    font-size: 1.32rem;
+  }
+
+  .addon-row__actions .cl-card__preco {
+    font-size: 1.75rem;
   }
 }
 
@@ -896,6 +962,9 @@
 .modal-ticket {
   position: relative;
   width: min(100%, 420px);
+  max-height: calc(100dvh - 2rem);
+  display: flex;
+  flex-direction: column;
   border-radius: 16px;
   overflow: hidden;
   background: transparent;
@@ -913,7 +982,8 @@
 
 .modal-ticket__top {
   position: relative;
-  aspect-ratio: 16 / 11;
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 10.5;
   background: radial-gradient(
     ellipse 78% 72% at 50% 56%,
     rgba(237, 137, 17, 0.15) 0%,
@@ -923,19 +993,30 @@
   backdrop-filter: blur(16px) saturate(1.15);
   -webkit-backdrop-filter: blur(16px) saturate(1.15);
   overflow: hidden;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal-ticket__top img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity 0.16s var(--ease-out), transform 0.22s var(--ease-out);
+}
+
+.modal-ticket__top img.is-swapping {
+  opacity: 0;
+  transform: scale(0.95);
 }
 
 .modal-ticket__top img.is-cutout {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  padding: 0.65rem 1rem 0.15rem;
+  padding: 0.65rem 1rem 0.2rem;
   filter: contrast(1.04) saturate(1.06);
 }
 
@@ -976,7 +1057,9 @@
 
 .modal-ticket__paper {
   position: relative;
-  padding: 1.5rem 1.5rem 1.25rem;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1.4rem 1.45rem 1.2rem;
   background: var(--paper-gradient);
   box-shadow: var(--paper-inset-shadow);
   color: var(--ink-dark);
@@ -1158,6 +1241,104 @@
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   color: #6b5537;
+}
+
+/* Proporção compacta do modal no celular para caber 100% na tela sem cortar o botão X nem o rodapé */
+@media (max-width: 639px) {
+  .modal-veil {
+    padding: 0.75rem;
+  }
+
+  .modal-ticket {
+    width: min(100%, 380px);
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .modal-ticket__close {
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 36px;
+    height: 36px;
+    font-size: 1.35rem;
+  }
+
+  .modal-ticket__top {
+    aspect-ratio: auto;
+    height: clamp(160px, 24dvh, 210px);
+  }
+
+  .modal-ticket__top img.is-cutout {
+    padding: 0.5rem 1rem 0.2rem;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .modal-ticket__paper {
+    padding: 1.02rem 1.15rem 0.9rem;
+  }
+
+  .modal-ticket__title {
+    font-size: 1.72rem;
+  }
+
+  .modal-ticket__desc {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.46;
+  }
+
+  .modal-ticket__variants {
+    margin-top: 0.72rem;
+    padding-top: 0.65rem;
+  }
+
+  .modal-ticket__variants-label {
+    margin-bottom: 0.42rem;
+  }
+
+  .modal-ticket__variants-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .variant-chip {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .variant-chip__label {
+    font-size: 0.72rem;
+  }
+
+  .variant-chip__price {
+    font-size: 1.1rem;
+  }
+
+  .modal-ticket__price-bar {
+    margin-top: 0.8rem;
+    padding-top: 0.68rem;
+  }
+
+  .modal-ticket__price {
+    font-size: 1.85rem;
+  }
+
+  .modal-ticket__wa {
+    margin-top: 0.72rem;
+    padding: 0.72rem 0.9rem;
+    font-size: 0.74rem;
+  }
+
+  .modal-ticket__99 {
+    margin-top: 0.45rem;
+    padding: 0.62rem 0.9rem;
+    font-size: 0.72rem;
+  }
+
+  .modal-ticket__stub {
+    margin-top: 0.72rem;
+    padding-top: 0.6rem;
+    font-size: 0.7rem;
+  }
 }
 
 /* Modal 2: Lista Rápida estilo Comanda */

@@ -617,6 +617,42 @@ Ao inspecionar diretamente os scripts e folhas de estilo do site de referência 
    - Movemos `#adicionais-desktop` para logo após `#cardapio` e **antes** de `#destaques` (*Nosso maior prêmio? Você voltar sempre.*) e `#avaliacoes` (`5,0/5`), ajustando o gatilho `depois-visivel` em `js/interactions.js` para esconder `.stage-viewport` assim que `#adicionais-desktop` entra na tela.
    - Criamos `.gitignore` e `.nojekyll` e inicializamos o repositório Git local na branch `main` (`82` arquivos limpos, `~44,8 MB` no total, maior arquivo `1,15 MB`) pronto para publicação no **GitHub Pages**.
 
+---
+
+## 27. Atualização v16 — Polimento Final de Produção: Preços Oficiais, Garrafas 600 ml Dinâmicas, Otimização Mobile 60 FPS, Redução de 69,7% nas Imagens & Expansão das Brasas
+
+1. **Performance Mobile 60 FPS & Otimização Massiva de Assets (`69,7%` Mais Leve)**:
+   - **Compressão e Centralização Matemática de Todos os 58 Recortes (`optimize_all_assets_v16.ps1`)**:
+     - Todos os 58 recortes PNG em `assets/img/produtos-studio/recortes/` foram **centralizados exatamente em 50,0%** usando a caixa delimitadora opaca real `[minX, maxX]` (corrigindo desvios horizontais de `3,7%–9,2%` em 13 itens), redimensionados para resolução nítida ideal (`≤ 720×540` comidas / `≤ 540×640` bebidas) e recomprimidos com filtragem adaptativa Paeth + zeroing RGB de pixels transparentes: peso total caiu de **`44,46 MB` → `13,49 MB` (`-69,7%`)**, acelerando em mais de 3× o carregamento no 4G!
+     - `hero-chapa.jpg` otimizado de `129 KB → 76 KB` (com `<link rel="preload" as="image">`) e `fundo-loja-roxo-blur.jpg` de `96 KB → 36 KB`.
+   - **Eliminação de Lag no Scroll Mobile (`@media (max-width: 959px), (hover: none)`)**:
+     - Desativamos `.film-grain` (filtro SVG `<feTurbulence>` animado em tela inteira), `.hero__steam` (`blur(30px)`), `.stage__steam` e `.stage__orbit-accent` em telas touch/mobile.
+     - Substituímos `backdrop-filter: blur(...)` nos cards roláveis (`.addon-row`, `.cl-pill`, `.cl-notice-pill`) por fundo translúcido leve `rgba(15, 10, 22, 0.84)`, mantendo o vidro fosco apenas no modal estático `.modal-ticket__top`.
+     - Adicionamos `content-visibility: auto`, `decoding="async"`, `fetchpriority="high"` nos 2 primeiros burgers, `contain: layout style paint` na `.menu-backdrop`, `prevFocusedCard` no `IntersectionObserver` (sem varrer todo o DOM), cache de `hudHeight`/`maxScroll` em `js/interactions.js` (zero layout thrashing) e loop `requestAnimationFrame` sob demanda no Palco Desktop (`0%` CPU quando parado).
+2. **Garrafas 600 ml como Foto Principal + Troca Dinâmica de Imagem por Opção no Modal + Nova Água Mineral**:
+   - **Antarctica Boa**, **Amstel** e **Original** agora exibem **garrafa de vidro 600 ml** (sem tábua, com luz do site e reflexo espelhado) como foto principal e a **lata 350 ml** como 2ª opção; **Heineken** atualizada para **`Garrafa 600 ml` (`R$ 18,00`)** e **`Long Neck 330 ml` (`R$ 8,00`)**; **Coca-Cola** alterna entre lata 350 ml e garrafa 1 L.
+   - Em `js/modals.js`, ao clicar nas opções de tamanho (`Garrafa 600 ml` ↔ `Lata 350 ml` / `Long Neck 330 ml` / `1 Litro`), a foto principal do modal faz crossfade suave para a embalagem escolhida!
+   - **Água Mineral (`bebida-agua-mineral.png`)** substituída pela foto enviada em `arquivosnovos/Agua.png` com iluminação noturna e reflexo espelhado.
+   - Corrigido `formatPriceRange()` em `js/config.js` para ignorar preços `null` (`Number(null) === 0`) ao calcular faixas na `Lista Rápida`.
+3. **Cardápio & Preços Finais de Produção (`75` itens totais / `50` fotografados no Palco Desktop)**:
+   - **Hambúrgueres**: ingrediente **`"frango empanado"` → `"frango grelhado"`** em *Taca Frango* e *Taca Tudo*.
+   - **Pastéis**: **`R$ 16,00`** (*Carne*, *Frango c/ Catupiry*, *Misto*, *Carne, Bacon e Queijo*) e **`R$ 18,00`** (*Pastel de Costela c/ Queijo*).
+   - **Espetinhos (`7 → 6` itens)**: removido *Frango c/ Queijo* (`esp-frango-queijo`); régua Desktop atualizada para `50`.
+   - **Adicionais (`25` itens com preços oficiais nas 5 subcategorias)**:
+     - *Carnes & Proteínas (8)*: Hambúrguer de Picanha 100 g (`R$ 8,00`), Hambúrguer Bovino 100 g (`R$ 7,50` — substituiu 150 g e Smash), Filé de Frango Grelhado 100 g (`R$ 7,00`), Carne Suína 100 g (`R$ 6,50`), Bacon (`R$ 5,00`), Presunto (`R$ 3,00`), Ovo 1 un. (`R$ 3,00`), Salsicha Extra (`R$ 2,00`).
+     - *Queijos (7)*: Queijo Coalho 20 g (`R$ 10,00`), Queijo Minas 40 g (`R$ 5,00`), Queijo Mussarela 40 g (`R$ 4,00`), Catupiry (`R$ 4,00`), Cream Cheese 50 g (`R$ 4,00`), Cheddar Cremoso 40 g (`R$ 3,00`), Cheddar Fatiado 2 fatias (`R$ 2,50`).
+     - *Molhos & Geleias (4)*: Geleia de Bacon Artesanal (`R$ 4,00`), Geleia de Pimenta (`R$ 3,00`), **Cebola Caramelizada (`R$ 3,00`, movida para cá)**, Maionese da Casa (`R$ 1,50`); removido *Molho Especial*.
+     - *Complementos (3)*: Cebola Crispy (`R$ 3,00`), Abacaxi Grelhado (`R$ 3,00`), Picles (`R$ 2,00`); removido *Onion Rings*.
+     - *Saladas & Frescos (3)*: Cebola Roxa (`R$ 3,00`), Alface Extra (`R$ 2,00`), Tomate (`R$ 2,00`).
+4. **Correções Visuais de Precisão & Expansão das Brasas Luminosas**:
+   - **Bloco `"FEITOS NA HORA"` removido no modo Desktop** (`html.modo-palco .stage-cat-hud__notice { display: none }`).
+   - **Brilho quadrado no `N°` da régua corrigido**: `.regua-num { overflow: visible }` libera 100% do halo laranja sem caixa de corte.
+   - **Barra horizontal em `SEÇÕES` corrigida**: `.cat-overlay__list { overflow-x: hidden; padding-right: 12px }`.
+   - **Quadrado interno no selo `NOVIDADE` corrigido**: substituímos `mask-composite: exclude` por círculo duplo nativo (`::before` gradiente giratório + `::after` disco interno `inset: 2.5px; border-radius: 50%` + texto em `z-index: 2`).
+   - **Proporções do Hero e Modal Mobile**: Hero reequilibrado com eyebrow em linha única (`HAMBURGUERIA E ESPETARIA · UBERABA - MG`), título proporcional e centralização vertical; modal `VER DETALHES` em flex-column `max-height: calc(100dvh - 1.5rem)` com foto compacta no celular (`clamp(148px, 23dvh, 198px)`) para caber 100% na tela sem cortar o botão `X`.
+   - **Efeito de Brasas Subindo Expandido (`.ambient-embers`)**: levado em GPU pura (`translate3d` + `opacity`) também para o **Preloader**, **Palco Desktop** e **Seção de Fechamento**.
+
+
 
 
 

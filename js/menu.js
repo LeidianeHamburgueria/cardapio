@@ -261,12 +261,17 @@ window.TacaApp = window.TacaApp || {};
                 `;
               }
 
+              const imgLoadAttrs =
+                globalIndex < 2
+                  ? 'loading="eager" fetchpriority="high" decoding="async"'
+                  : 'loading="lazy" decoding="async"';
+
               return `
                 <article class="showcase-card reveal-card ${globalIndex === 0 ? 'is-focused' : ''}" id="item-${escapeHtml(item.id)}" data-product-index="${globalIndex}">
                   <div class="showcase-card__stage" data-open-item-direct="${escapeHtml(item.id)}">
                     <div class="stage__orbit-accent" aria-hidden="true"><span></span></div>
                     <div class="showcase-card__media">
-                      <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">
+                      <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" ${imgLoadAttrs}>
                     </div>
                     ${item.badge ? `<div class="cl-card__badge">${renderBadgeHtml(item)}</div>` : ''}
                   </div>
@@ -413,7 +418,7 @@ window.TacaApp = window.TacaApp || {};
             if (item.image) {
               return `
                 <div class="stage-item" data-stage-idx="${idx}" data-img-src="${escapeHtml(item.image)}" data-img-alt="${escapeHtml(item.name)}">
-                  <img class="stage-item__img" alt="${escapeHtml(item.name)}">
+                  <img class="stage-item__img" alt="${escapeHtml(item.name)}" decoding="async">
                 </div>
               `;
             }
@@ -574,13 +579,8 @@ window.TacaApp = window.TacaApp || {};
         stageCatCounterEl.textContent = `CATEGORIA ${catIndex + 1} DE ${totalStageCats}`;
       }
       if (stageNoticeEl) {
-        if (category.noticeTitle && category.noticeText) {
-          stageNoticeEl.hidden = false;
-          if (stageNoticeTitleEl) stageNoticeTitleEl.textContent = `★ ${category.noticeTitle}`;
-          if (stageNoticeTextEl) stageNoticeTextEl.textContent = category.noticeText;
-        } else {
-          stageNoticeEl.hidden = true;
-        }
+        /* No modo Palco Desktop o bloco de aviso ("FEITOS NA HORA") permanece oculto para um visual mais limpo */
+        stageNoticeEl.hidden = true;
       }
       if (stageBadgeEl) {
         stageBadgeEl.innerHTML = item.badge ? renderBadgeHtml(item) : '';
@@ -692,7 +692,7 @@ window.TacaApp = window.TacaApp || {};
     }
 
     function startStageLoop() {
-      if (rafId !== null) return;
+      if (rafId !== null || currentMode !== 'palco') return;
       const tick = () => {
         if (currentMode !== 'palco') {
           rafId = null;
@@ -700,7 +700,11 @@ window.TacaApp = window.TacaApp || {};
         }
         syncTargetFromScroll();
         renderStageFrame(false);
-        rafId = requestAnimationFrame(tick);
+        if (Math.abs(targetProgress - displayProgress) > 0.0008) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
       };
       rafId = requestAnimationFrame(tick);
     }
@@ -739,6 +743,7 @@ window.TacaApp = window.TacaApp || {};
       /* Saltos curtos (<= 3 itens): rolagem suave contínua; saltos longos: véu elegante de 170ms */
       if (dist <= 3 && !reduced) {
         window.scrollTo({ top: targetY, behavior: 'smooth' });
+        startStageLoop();
         return;
       }
 
@@ -799,19 +804,23 @@ window.TacaApp = window.TacaApp || {};
     function setupListObservers() {
       if ('IntersectionObserver' in window) {
         const productNodes = document.querySelectorAll('[data-product-index]');
+        let prevFocusedCard = document.querySelector('.showcase-card.is-focused');
         const productObserver = new IntersectionObserver(
           (entries) => {
             if (currentMode !== 'lista') return;
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
+            for (let i = 0; i < entries.length; i++) {
+              const entry = entries[i];
+              if (!entry.isIntersecting) continue;
               const idx = Number(entry.target.dataset.productIndex);
               if (!Number.isNaN(idx)) {
                 activeIndex = idx;
-                document.querySelectorAll('.showcase-card[data-product-index]').forEach((card) => {
-                  card.classList.toggle('is-focused', Number(card.dataset.productIndex) === idx);
-                });
+                if (entry.target.classList.contains('showcase-card') && prevFocusedCard !== entry.target) {
+                  prevFocusedCard?.classList.remove('is-focused');
+                  entry.target.classList.add('is-focused');
+                  prevFocusedCard = entry.target;
+                }
               }
-            });
+            }
           },
           { rootMargin: '-32% 0px -42% 0px', threshold: 0 }
         );
@@ -965,12 +974,13 @@ window.TacaApp = window.TacaApp || {};
       { passive: true }
     );
 
-    /* Snap magnético suave no Palco Desktop: ao parar de rolar entre 2 itens, centraliza exatamente no produto mais próximo */
+    /* Snap magnético suave + animação on-demand no Palco Desktop (0% CPU quando parado!) */
     let snapTimer = null;
     window.addEventListener(
       'scroll',
       () => {
         if (currentMode !== 'palco' || !stageTrackEl) return;
+        startStageLoop();
         clearTimeout(snapTimer);
         snapTimer = setTimeout(() => {
           if (currentMode !== 'palco') return;

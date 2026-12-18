@@ -14,6 +14,7 @@
   <meta property="og:image" content="assets/img/produtos-studio/hero-chapa.jpg">
 
   <link rel="icon" type="image/png" href="assets/img/logo/logo-sem-fundo.png">
+  <link rel="preload" as="image" href="assets/img/produtos-studio/hero-chapa.jpg">
 
   <!-- Tipografia exata da referência: Anton (Display) + Manrope (UI/Texto) + Special Elite (Ticket/Comanda) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,6 +37,9 @@
 
   <!-- Preloader temático ("Abrindo a cozinha") -->
   <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="ambient-embers ambient-embers--loader" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
     <div class="loader__core">
       <div class="loader__orbit-wrap">
         <div class="loader__orbit"></div>
@@ -178,8 +182,13 @@
         <div class="stage-viewport" id="palco-desktop" data-stage-viewport>
           <!-- Fundo fixo da loja em perspectiva frontal de mesa -->
           <div class="stage-bg" aria-hidden="true">
-            <img src="assets/img/produtos-studio/fundo-loja-roxo-blur.jpg" alt="" class="stage-bg__img">
+            <img src="assets/img/produtos-studio/fundo-loja-roxo-blur.jpg" alt="" class="stage-bg__img" decoding="async">
             <div class="stage-bg__scrim"></div>
+          </div>
+
+          <!-- Brasas sutis subindo no ambiente escuro atrás da mesa -->
+          <div class="ambient-embers ambient-embers--stage" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
 
           <!-- Véu suave para saltos longos de categoria ou Lista Rápida -->
@@ -247,7 +256,7 @@
             <div class="regua-num"><strong data-ruler-current>01</strong></div>
             <span class="regua-barra" aria-hidden="true"></span>
             <div class="regua-tracos" data-ruler-ticks role="tablist" aria-label="Progresso do cardápio"></div>
-            <span class="regua-total" data-ruler-total>51</span>
+            <span class="regua-total" data-ruler-total>50</span>
           </aside>
         </div>
       </div>
@@ -363,6 +372,9 @@
          SEÇÃO 5: FECHAMENTO (Fiel ao screenshot final_step_119.png!)
          ================================================================ -->
     <section class="depois-sec fecho" aria-label="Chamada final">
+      <div class="ambient-embers ambient-embers--fecho" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
       <div class="container fecho__inner reveal">
         <h2 class="fecho__title">
           PRONTO PARA ESCOLHER?<br>

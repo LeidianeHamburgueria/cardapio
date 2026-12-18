@@ -143,13 +143,26 @@ window.TacaApp = window.TacaApp || {};
       const unit = config.units?.[0] || {};
       const waNumber = unit.whatsapp || config.contact?.whatsappNumber || '';
 
-      const applySelection = (selPrice, selLabel) => {
+      const applySelection = (selPrice, selLabel, selImage) => {
         priceEl.textContent = formatPrice(selPrice);
         measureEl.textContent = selLabel || item.measure || '';
         const variantSuffix = selLabel && Array.isArray(item.variants) && item.variants.length ? ` (${selLabel})` : '';
         const priceNote = selPrice !== null && selPrice !== undefined ? ` — ${formatPrice(selPrice)}` : '';
         const msg = `${config.contact?.whatsappDefaultMessage || 'Olá!'} Gostaria de pedir: ${item.name}${variantSuffix}${priceNote}.`;
         waEl.href = buildWhatsAppUrl(waNumber, msg);
+
+        if (selImage) {
+          const mainImg = mediaBox.querySelector('[data-detail-main-img]');
+          if (mainImg && mainImg.getAttribute('src') !== selImage) {
+            mainImg.classList.add('is-swapping');
+            const swap = () => {
+              mainImg.src = selImage;
+              mainImg.classList.toggle('is-cutout', selImage.endsWith('.png'));
+              requestAnimationFrame(() => mainImg.classList.remove('is-swapping'));
+            };
+            setTimeout(swap, 120);
+          }
+        }
       };
 
       const variants = Array.isArray(item.variants) && item.variants.length ? item.variants : null;
@@ -176,16 +189,16 @@ window.TacaApp = window.TacaApp || {};
             if (!v) return;
             variantsEl.querySelectorAll('[data-variant-idx]').forEach((b) => b.classList.remove('is-active'));
             btn.classList.add('is-active');
-            applySelection(v.price, v.label);
+            applySelection(v.price, v.label, v.image || item.image);
           });
         });
-        applySelection(variants[0].price, variants[0].label);
+        applySelection(variants[0].price, variants[0].label, variants[0].image || item.image);
       } else {
         if (variantsEl) {
           variantsEl.hidden = true;
           variantsEl.innerHTML = '';
         }
-        applySelection(item.price, item.measure || '');
+        applySelection(item.price, item.measure || '', item.image);
       }
 
       if (app99El) {

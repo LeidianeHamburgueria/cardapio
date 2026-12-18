@@ -1,4 +1,4 @@
-// Gerado automaticamente a partir de data/config.json e data/cardapio.json
+// Gerado automaticamente a partir de data/config.json e data/cardapio.json (v16)
 window.TACA_FALLBACK_DATA = {
   config: {
   "brand": {
@@ -73,9 +73,9 @@ window.TACA_FALLBACK_DATA = {
 }
 ,
   menu: {
-  "revision": 7,
-  "updatedAt": "2026-12-16",
-  "source": "Canva Oficial Taca Bacon (DAHct9lxyFU) + 45 Recortes PNG v6 (100% Bebidas com opções de ml) + Pastéis + 27 Adicionais",
+  "revision": 8,
+  "updatedAt": "2026-12-18",
+  "source": "Canva Oficial Taca Bacon (DAHct9lxyFU) + 58 Recortes PNG Otimizados v16 (Garrafas 600 ml + Nova Água Mineral) + Preços Finais de Pastéis e 25 Adicionais",
   "currency": "BRL",
   "categories": [
     {
@@ -125,7 +125,7 @@ window.TACA_FALLBACK_DATA = {
         {
           "id": "taca-frango",
           "name": "Taca Frango",
-          "description": "Pão brioche, filé de frango empanado 150 g, mussarela, alface, tomate, cebola crispy e maionese da casa.",
+          "description": "Pão brioche, filé de frango grelhado 150 g, mussarela, alface, tomate, cebola crispy e maionese da casa.",
           "price": 31.9,
           "measure": "150 g",
           "image": "assets/img/produtos-studio/recortes/taca-frango.png",
@@ -147,7 +147,7 @@ window.TACA_FALLBACK_DATA = {
         {
           "id": "taca-tudo",
           "name": "Taca Tudo",
-          "description": "Pão brioche, hambúrguer bovino 100 g, frango empanado 100 g, salsicha, ovo, presunto, mussarela, alface, tomate e maionese da casa.",
+          "description": "Pão brioche, hambúrguer bovino 100 g, frango grelhado 100 g, salsicha, ovo, presunto, mussarela, alface, tomate e maionese da casa.",
           "price": 41.9,
           "measure": "200 g",
           "image": "assets/img/produtos-studio/recortes/taca-tudo.png",
@@ -330,7 +330,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "pastel-carne",
           "name": "Pastel de Carne",
           "description": "Massa crocante recheada com carne moída bovina bem temperada e suculenta.",
-          "price": null,
+          "price": 16.0,
           "measure": "Unidade",
           "image": "assets/img/produtos-studio/recortes/pastel-carne.png",
           "cutout": true,
@@ -341,7 +341,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "pastel-frango-catupiry",
           "name": "Pastel de Frango c/ Catupiry",
           "description": "Massa sequinha recheada com frango desfiado temperado e catupiry cremoso.",
-          "price": null,
+          "price": 16.0,
           "measure": "Unidade",
           "image": "assets/img/produtos-studio/recortes/pastel-frango-catupiry.png",
           "cutout": true,
@@ -353,7 +353,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "pastel-misto",
           "name": "Pastel Misto",
           "description": "Recheio caprichado de presunto, carne moída temperada e queijo mussarela derretido.",
-          "price": null,
+          "price": 16.0,
           "measure": "Unidade",
           "image": "assets/img/produtos-studio/recortes/pastel-misto.png",
           "cutout": true,
@@ -364,7 +364,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "pastel-carne-bacon-queijo",
           "name": "Pastel de Carne, Bacon e Queijo",
           "description": "Carne moída temperada combinada com cubos de bacon crocante e queijo derretido.",
-          "price": null,
+          "price": 16.0,
           "measure": "Unidade",
           "image": "assets/img/produtos-studio/recortes/pastel-carne-bacon-queijo.png",
           "cutout": true,
@@ -376,7 +376,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "pastel-costela",
           "name": "Pastel de Costela c/ Queijo",
           "description": "Costela bovina desfiada lentamente com queijo cremoso derretido na massa sequinha.",
-          "price": null,
+          "price": 18.0,
           "measure": "Unidade",
           "image": "assets/img/produtos-studio/recortes/pastel-costela.png",
           "cutout": true,
@@ -405,17 +405,6 @@ window.TACA_FALLBACK_DATA = {
           "cutout": true,
           "badge": "MAIS PEDIDO",
           "badgeType": "champion",
-          "hot": true
-        },
-        {
-          "id": "esp-frango-queijo",
-          "name": "Frango c/ Queijo",
-          "description": "Cubos de peito de frango temperado intercalados com queijo derretido na brasa.",
-          "price": 10.0,
-          "measure": "Unidade",
-          "image": "assets/img/produtos-studio/recortes/espetinho-frango-queijo.png",
-          "cutout": true,
-          "badge": null,
           "hot": true
         },
         {
@@ -642,8 +631,8 @@ window.TACA_FALLBACK_DATA = {
           "badge": "MAIS PEDIDO",
           "badgeType": "champion",
           "variants": [
-            { "label": "Lata 350 ml", "price": 5.0 },
-            { "label": "Garrafa 1 Litro", "price": 9.0 }
+            { "label": "Lata 350 ml", "price": 5.0, "image": "assets/img/produtos-studio/recortes/bebida-coca-cola.png" },
+            { "label": "Garrafa 1 Litro", "price": 9.0, "image": "assets/img/produtos-studio/recortes/bebida-coca-cola-1l.png" }
           ]
         },
         {
@@ -679,60 +668,62 @@ window.TACA_FALLBACK_DATA = {
         {
           "id": "cerv-heineken",
           "name": "Heineken",
-          "description": "Cerveja Heineken puro malte estupidamente gelada.",
+          "description": "Cerveja Heineken puro malte estupidamente gelada — garrafa 600 ml ou long neck 330 ml.",
           "price": 8.0,
-          "measure": "600 ml",
+          "measure": "600 ml · 330 ml",
           "image": "assets/img/produtos-studio/recortes/bebida-heineken.png",
           "cutout": true,
           "icon": "bottle",
           "badge": "MAIS PEDIDO",
           "badgeType": "champion",
           "variants": [
-            { "label": "Garrafa 600 ml", "price": 8.0 }
+            { "label": "Garrafa 600 ml", "price": 18.0, "image": "assets/img/produtos-studio/recortes/bebida-heineken.png" },
+            { "label": "Long Neck 330 ml", "price": 8.0, "image": "assets/img/produtos-studio/recortes/bebida-heineken-330.png" }
           ]
         },
         {
           "id": "cerv-amstel",
           "name": "Amstel",
-          "description": "Cerveja Amstel puro malte estupidamente gelada — lata 350 ml ou garrafa 600 ml.",
+          "description": "Cerveja Amstel puro malte estupidamente gelada — garrafa 600 ml ou lata 350 ml.",
           "price": 6.0,
-          "measure": "350 ml · 600 ml",
-          "image": "assets/img/produtos-studio/recortes/bebida-amstel.png",
+          "measure": "600 ml · 350 ml",
+          "image": "assets/img/produtos-studio/recortes/bebida-amstel-600.png",
           "cutout": true,
-          "icon": "can",
+          "icon": "bottle",
           "badge": null,
           "variants": [
-            { "label": "Lata 350 ml", "price": 6.0 },
-            { "label": "Garrafa 600 ml", "price": 12.0 }
+            { "label": "Garrafa 600 ml", "price": 12.0, "image": "assets/img/produtos-studio/recortes/bebida-amstel-600.png" },
+            { "label": "Lata 350 ml", "price": 6.0, "image": "assets/img/produtos-studio/recortes/bebida-amstel.png" }
           ]
         },
         {
           "id": "cerv-boa",
           "name": "Antarctica Boa",
-          "description": "Cerveja Antarctica Pilsen bem gelada — disponível em lata 350 ml ou garrafa 600 ml.",
+          "description": "Cerveja Antarctica Pilsen bem gelada — disponível em garrafa 600 ml ou lata 350 ml.",
           "price": 6.0,
-          "measure": "350 ml · 600 ml",
-          "image": "assets/img/produtos-studio/recortes/bebida-antarctica-boa.png",
+          "measure": "600 ml · 350 ml",
+          "image": "assets/img/produtos-studio/recortes/bebida-antarctica-boa-600.png",
           "cutout": true,
-          "icon": "can",
+          "icon": "bottle",
           "badge": null,
           "variants": [
-            { "label": "Lata 350 ml", "price": 6.0 },
-            { "label": "Garrafa 600 ml", "price": 13.0 }
+            { "label": "Garrafa 600 ml", "price": 13.0, "image": "assets/img/produtos-studio/recortes/bebida-antarctica-boa-600.png" },
+            { "label": "Lata 350 ml", "price": 6.0, "image": "assets/img/produtos-studio/recortes/bebida-antarctica-boa.png" }
           ]
         },
         {
           "id": "cerv-original",
           "name": "Original",
-          "description": "Cerveja Antarctica Original estupidamente gelada.",
+          "description": "Cerveja Antarctica Original estupidamente gelada — garrafa 600 ml ou lata 350 ml.",
           "price": 7.0,
-          "measure": "350 ml",
-          "image": "assets/img/produtos-studio/recortes/bebida-original.png",
+          "measure": "600 ml · 350 ml",
+          "image": "assets/img/produtos-studio/recortes/bebida-original-600.png",
           "cutout": true,
-          "icon": "can",
+          "icon": "bottle",
           "badge": null,
           "variants": [
-            { "label": "Lata 350 ml", "price": 7.0 }
+            { "label": "Garrafa 600 ml", "price": null, "image": "assets/img/produtos-studio/recortes/bebida-original-600.png" },
+            { "label": "Lata 350 ml", "price": 7.0, "image": "assets/img/produtos-studio/recortes/bebida-original.png" }
           ]
         },
         {
@@ -790,71 +781,51 @@ window.TACA_FALLBACK_DATA = {
       "hideDetails": true,
       "items": [
         {
-          "id": "add-burger-150",
-          "name": "Hambúrguer Artesanal 150 g",
-          "description": "Blend bovino artesanal 150 g selado na chapa.",
-          "price": null,
-          "measure": "150 g",
-          "image": null,
-          "icon": "addon",
-          "badge": "CARNES"
-        },
-        {
-          "id": "add-smash-100",
-          "name": "Hambúrguer Smash 100 g",
-          "description": "Hambúrguer bovino smash 100 g com crosta dourada.",
-          "price": null,
-          "measure": "100 g",
-          "image": null,
-          "icon": "addon",
-          "badge": "CARNES"
-        },
-        {
           "id": "add-picanha-100",
           "name": "Hambúrguer de Picanha 100 g",
           "description": "Disco artesanal de picanha 100 g grelhado na hora.",
-          "price": null,
+          "price": 8.0,
           "measure": "100 g",
           "image": null,
           "icon": "addon",
           "badge": "CARNES"
         },
         {
-          "id": "add-frango-empanado",
-          "name": "Filé de Frango Empanado",
-          "description": "Filé de frango empanado super crocante feito na hora.",
-          "price": null,
-          "measure": "Unidade",
+          "id": "add-burger-100",
+          "name": "Hambúrguer Bovino 100 g",
+          "description": "Blend bovino artesanal 100 g selado na chapa.",
+          "price": 7.5,
+          "measure": "100 g",
           "image": null,
           "icon": "addon",
           "badge": "CARNES"
         },
         {
-          "id": "add-linguica-toscana",
-          "name": "Linguiça Toscana Artesanal 150 g",
-          "description": "Linguiça toscana artesanal 150 g grelhada na chapa.",
-          "price": null,
-          "measure": "150 g",
+          "id": "add-frango-grelhado",
+          "name": "Filé de Frango Grelhado 100 g",
+          "description": "Filé de frango 100 g temperado e grelhado na hora.",
+          "price": 7.0,
+          "measure": "100 g",
+          "image": null,
+          "icon": "addon",
+          "badge": "CARNES"
+        },
+        {
+          "id": "add-carne-suina",
+          "name": "Carne Suína 100 g",
+          "description": "Porção de carne suína 100 g temperada e selada na chapa.",
+          "price": 6.5,
+          "measure": "100 g",
           "image": null,
           "icon": "addon",
           "badge": "CARNES"
         },
         {
           "id": "add-bacon",
-          "name": "Bacon Crocante",
+          "name": "Bacon",
           "description": "Porção extra de bacon crocante (fatiado ou em cubos).",
-          "price": null,
+          "price": 5.0,
           "measure": "Extra",
-          "image": null,
-          "icon": "addon",
-          "badge": "CARNES"
-        },
-        {
-          "id": "add-salsicha",
-          "name": "Salsicha",
-          "description": "Adicional de salsicha preparada na hora.",
-          "price": null,
-          "measure": "Unidade",
           "image": null,
           "icon": "addon",
           "badge": "CARNES"
@@ -863,7 +834,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "add-presunto",
           "name": "Presunto",
           "description": "Fatias extras de presunto selecionado.",
-          "price": null,
+          "price": 3.0,
           "measure": "Extra",
           "image": null,
           "icon": "addon",
@@ -873,48 +844,48 @@ window.TACA_FALLBACK_DATA = {
           "id": "add-ovo",
           "name": "Ovo",
           "description": "Ovo frito na chapa no ponto certo.",
-          "price": null,
+          "price": 3.0,
+          "measure": "1 un.",
+          "image": null,
+          "icon": "addon",
+          "badge": "CARNES"
+        },
+        {
+          "id": "add-salsicha",
+          "name": "Salsicha Extra",
+          "description": "Adicional de salsicha preparada na hora.",
+          "price": 2.0,
           "measure": "Unidade",
           "image": null,
           "icon": "addon",
           "badge": "CARNES"
         },
         {
-          "id": "add-cheddar",
-          "name": "Queijo Cheddar",
-          "description": "Fatia extra de queijo cheddar derretido na carne.",
-          "price": null,
-          "measure": "Extra",
-          "image": null,
-          "icon": "addon",
-          "badge": "QUEIJOS"
-        },
-        {
-          "id": "add-mussarela",
-          "name": "Queijo Mussarela",
-          "description": "Fatia generosa de queijo mussarela derretido.",
-          "price": null,
-          "measure": "Extra",
+          "id": "add-queijo-coalho",
+          "name": "Queijo Coalho 20 g",
+          "description": "Porção de queijo coalho 20 g dourado na chapa.",
+          "price": 10.0,
+          "measure": "20 g",
           "image": null,
           "icon": "addon",
           "badge": "QUEIJOS"
         },
         {
           "id": "add-queijo-minas",
-          "name": "Queijo Minas",
-          "description": "Fatia de queijo minas grelhado na chapa.",
-          "price": null,
-          "measure": "Extra",
+          "name": "Queijo Minas 40 g",
+          "description": "Fatia de queijo minas 40 g grelhado na chapa.",
+          "price": 5.0,
+          "measure": "40 g",
           "image": null,
           "icon": "addon",
           "badge": "QUEIJOS"
         },
         {
-          "id": "add-queijo-coalho",
-          "name": "Queijo Coalho",
-          "description": "Fatia de queijo coalho dourado na chapa.",
-          "price": null,
-          "measure": "Extra",
+          "id": "add-mussarela",
+          "name": "Queijo Mussarela 40 g",
+          "description": "Porção generosa de queijo mussarela 40 g derretido.",
+          "price": 4.0,
+          "measure": "40 g",
           "image": null,
           "icon": "addon",
           "badge": "QUEIJOS"
@@ -923,8 +894,38 @@ window.TACA_FALLBACK_DATA = {
           "id": "add-catupiry",
           "name": "Catupiry",
           "description": "Porção cremosa de catupiry para deixar seu lanche ainda mais suculento.",
-          "price": null,
+          "price": 4.0,
           "measure": "Extra",
+          "image": null,
+          "icon": "addon",
+          "badge": "QUEIJOS"
+        },
+        {
+          "id": "add-cream-cheese",
+          "name": "Cream Cheese 50 g",
+          "description": "Porção cremosa de cream cheese 50 g no seu lanche.",
+          "price": 4.0,
+          "measure": "50 g",
+          "image": null,
+          "icon": "addon",
+          "badge": "QUEIJOS"
+        },
+        {
+          "id": "add-cheddar-cremoso",
+          "name": "Cheddar Cremoso 40 g",
+          "description": "Porção de cheddar cremoso 40 g quentinho.",
+          "price": 3.0,
+          "measure": "40 g",
+          "image": null,
+          "icon": "addon",
+          "badge": "QUEIJOS"
+        },
+        {
+          "id": "add-cheddar-fatiado",
+          "name": "Cheddar Fatiado (2 fatias)",
+          "description": "Duas fatias extras de queijo cheddar derretido na carne.",
+          "price": 2.5,
+          "measure": "2 fatias",
           "image": null,
           "icon": "addon",
           "badge": "QUEIJOS"
@@ -933,7 +934,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "add-geleia-bacon",
           "name": "Geleia de Bacon Artesanal",
           "description": "Nossa clássica geleia de bacon artesanal agridoce feita na casa.",
-          "price": null,
+          "price": 4.0,
           "measure": "Extra",
           "image": null,
           "icon": "addon",
@@ -943,27 +944,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "add-geleia-pimenta",
           "name": "Geleia de Pimenta",
           "description": "Geleia de pimenta levemente picante e adocicada.",
-          "price": null,
-          "measure": "Extra",
-          "image": null,
-          "icon": "addon",
-          "badge": "MOLHOS"
-        },
-        {
-          "id": "add-maionese-casa",
-          "name": "Maionese da Casa",
-          "description": "Porção extra da maionese artesanal temperada da Taca Bacon.",
-          "price": null,
-          "measure": "Extra",
-          "image": null,
-          "icon": "addon",
-          "badge": "MOLHOS"
-        },
-        {
-          "id": "add-molho-especial",
-          "name": "Molho Especial",
-          "description": "Molho especial da casa (o mesmo do Taca Smash).",
-          "price": null,
+          "price": 3.0,
           "measure": "Extra",
           "image": null,
           "icon": "addon",
@@ -973,27 +954,27 @@ window.TACA_FALLBACK_DATA = {
           "id": "add-cebola-caramelizada",
           "name": "Cebola Caramelizada",
           "description": "Cebola dourada lentamente até ficar macia e adocicada.",
-          "price": null,
+          "price": 3.0,
           "measure": "Extra",
           "image": null,
           "icon": "addon",
-          "badge": "COMPLEMENTOS"
+          "badge": "MOLHOS"
+        },
+        {
+          "id": "add-maionese-casa",
+          "name": "Maionese da Casa",
+          "description": "Porção extra da maionese artesanal temperada da Taca Bacon.",
+          "price": 1.5,
+          "measure": "Extra",
+          "image": null,
+          "icon": "addon",
+          "badge": "MOLHOS"
         },
         {
           "id": "add-cebola-crispy",
           "name": "Cebola Crispy",
           "description": "Cebola fininha e super crocante para dar textura ao burger.",
-          "price": null,
-          "measure": "Extra",
-          "image": null,
-          "icon": "addon",
-          "badge": "COMPLEMENTOS"
-        },
-        {
-          "id": "add-onion-rings",
-          "name": "Onion Rings (Anéis de Cebola)",
-          "description": "Anéis de cebola empanados crocantes dentro do seu lanche.",
-          "price": null,
+          "price": 3.0,
           "measure": "Extra",
           "image": null,
           "icon": "addon",
@@ -1001,9 +982,9 @@ window.TACA_FALLBACK_DATA = {
         },
         {
           "id": "add-abacaxi",
-          "name": "Abacaxi",
+          "name": "Abacaxi Grelhado",
           "description": "Fatia de abacaxi grelhado na chapa.",
-          "price": null,
+          "price": 3.0,
           "measure": "Extra",
           "image": null,
           "icon": "addon",
@@ -1013,7 +994,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "add-picles",
           "name": "Picles",
           "description": "Rodelas crocantes de picles agridoce.",
-          "price": null,
+          "price": 2.0,
           "measure": "Extra",
           "image": null,
           "icon": "addon",
@@ -1023,17 +1004,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "add-cebola-roxa",
           "name": "Cebola Roxa",
           "description": "Rodelas frescas de cebola roxa crocante.",
-          "price": null,
-          "measure": "Extra",
-          "image": null,
-          "icon": "addon",
-          "badge": "SALADAS"
-        },
-        {
-          "id": "add-rucula",
-          "name": "Rúcula",
-          "description": "Folhas frescas de rúcula selecionada.",
-          "price": null,
+          "price": 3.0,
           "measure": "Extra",
           "image": null,
           "icon": "addon",
@@ -1041,9 +1012,9 @@ window.TACA_FALLBACK_DATA = {
         },
         {
           "id": "add-alface",
-          "name": "Alface",
+          "name": "Alface Extra",
           "description": "Folhas frescas de alface crocante.",
-          "price": null,
+          "price": 2.0,
           "measure": "Extra",
           "image": null,
           "icon": "addon",
@@ -1053,7 +1024,7 @@ window.TACA_FALLBACK_DATA = {
           "id": "add-tomate",
           "name": "Tomate",
           "description": "Rodelas frescas de tomate selecionado.",
-          "price": null,
+          "price": 2.0,
           "measure": "Extra",
           "image": null,
           "icon": "addon",

@@ -27,38 +27,60 @@ window.TacaApp = window.TacaApp || {};
     const progressEl = document.querySelector('[data-scroll-progress]');
     if (hud || stickyBar || destaquesEl || adicionaisDeskEl || progressEl) {
       let chromeRaf = null;
+      let cachedHudHeight = hud ? hud.offsetHeight : 86;
+      let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      let lastMaxScrollCheck = 0;
+
+      const refreshMetrics = () => {
+        cachedHudHeight = hud ? hud.offsetHeight : 86;
+        cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        lastMaxScrollCheck = performance.now();
+      };
+
       const syncScrollChrome = () => {
         chromeRaf = null;
-        if (hud) hud.classList.toggle('is-scrolled', window.scrollY > 36);
-        const hudHeight = hud ? hud.getBoundingClientRect().height : 86;
-        if (stickyBar) {
+        const y = window.scrollY;
+        if (hud) hud.classList.toggle('is-scrolled', y > 36);
+        const isPalco = document.documentElement.classList.contains('modo-palco');
+        if (stickyBar && !isPalco) {
           const barTop = stickyBar.getBoundingClientRect().top;
-          stickyBar.classList.toggle('is-stuck', barTop <= hudHeight + 2);
+          stickyBar.classList.toggle('is-stuck', barTop <= cachedHudHeight + 2);
         }
-        const firstAfterStage =
-          document.documentElement.classList.contains('modo-palco') && adicionaisDeskEl
-            ? adicionaisDeskEl
-            : destaquesEl;
-        if (firstAfterStage) {
-          document.documentElement.classList.toggle(
-            'depois-visivel',
-            firstAfterStage.getBoundingClientRect().top <= hudHeight + 48
-          );
+        if (isPalco) {
+          const firstAfterStage = adicionaisDeskEl || destaquesEl;
+          if (firstAfterStage) {
+            document.documentElement.classList.toggle(
+              'depois-visivel',
+              firstAfterStage.getBoundingClientRect().top <= cachedHudHeight + 48
+            );
+          }
+        } else {
+          document.documentElement.classList.remove('depois-visivel');
         }
         if (progressEl) {
-          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+          const now = performance.now();
+          if (now - lastMaxScrollCheck > 500) {
+            cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            lastMaxScrollCheck = now;
+          }
+          const ratio = Math.max(0, Math.min(1, y / cachedMaxScroll));
           progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
-          progressEl.classList.toggle('is-active', window.scrollY > 24);
+          progressEl.classList.toggle('is-active', y > 24);
         }
       };
       const scheduleChrome = () => {
         if (chromeRaf !== null) return;
         chromeRaf = requestAnimationFrame(syncScrollChrome);
       };
+      const onResize = () => {
+        refreshMetrics();
+        scheduleChrome();
+      };
+      refreshMetrics();
       syncScrollChrome();
       window.addEventListener('scroll', scheduleChrome, { passive: true });
-      window.addEventListener('resize', scheduleChrome, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('load', onResize, { passive: true });
     }
 
     /* 3) Active underline na navegação desktop conforme a seção visível */
