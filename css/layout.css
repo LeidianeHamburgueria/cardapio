@@ -126,6 +126,8 @@
   padding-inline: clamp(0.9rem, 2.8vw, 2.4rem);
   transition: background 0.35s var(--ease-out);
   pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .hud > * {
@@ -365,6 +367,9 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .hero__bg-img {
@@ -711,6 +716,8 @@ html.modo-lista .list-mode-shell {
   overflow: hidden;
   background: var(--bg-page);
   transition: opacity 0.28s var(--ease-out);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 html.depois-visivel .stage-viewport {
@@ -1221,6 +1228,8 @@ html.modo-palco .stage-cat-hud__notice {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .menu-backdrop__img {

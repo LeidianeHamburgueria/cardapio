@@ -347,7 +347,7 @@
         {
           "id": "esp-queijo",
           "name": "Queijo",
-          "description": "Espetinho de queijo coalho douradinho por fora e macio por dentro.",
+          "description": "Espetinho de queijo douradinho por fora e macio por dentro, assado na brasa.",
           "price": 10.0,
           "measure": "Unidade",
           "image": "assets/img/produtos-studio/recortes/espetinho-queijo.png",

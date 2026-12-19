@@ -27,12 +27,39 @@ body {
   line-height: 1.5;
 }
 
+::selection {
+  background: rgba(237, 137, 17, 0.34);
+  color: #fff7eb;
+}
+
+::-moz-selection {
+  background: rgba(237, 137, 17, 0.34);
+  color: #fff7eb;
+}
+
 img,
 picture,
 svg,
 video {
   display: block;
   max-width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+img::selection,
+svg::selection,
+picture::selection,
+video::selection {
+  background: transparent;
+}
+
+img::-moz-selection,
+svg::-moz-selection,
+picture::-moz-selection,
+video::-moz-selection {
+  background: transparent;
 }
 
 button,
@@ -48,6 +75,9 @@ textarea {
 button,
 a {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 a {

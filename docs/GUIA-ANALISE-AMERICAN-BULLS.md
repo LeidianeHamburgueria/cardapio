@@ -652,6 +652,21 @@ Ao inspecionar diretamente os scripts e folhas de estilo do site de referência 
    - **Proporções do Hero e Modal Mobile**: Hero reequilibrado com eyebrow em linha única (`HAMBURGUERIA E ESPETARIA · UBERABA - MG`), título proporcional e centralização vertical; modal `VER DETALHES` em flex-column `max-height: calc(100dvh - 1.5rem)` com foto compacta no celular (`clamp(148px, 23dvh, 198px)`) para caber 100% na tela sem cortar o botão `X`.
    - **Efeito de Brasas Subindo Expandido (`.ambient-embers`)**: levado em GPU pura (`translate3d` + `opacity`) também para o **Preloader**, **Palco Desktop** e **Seção de Fechamento**.
 
+---
+
+## 28. Atualização v17 — Novo Espeto de Queijo em Estúdio, Água Mineral Cristalina & Correção Definitiva do Fundo Azul (Seleção Nativa)
+
+1. **Novo Espeto de Queijo (`espetinho-queijo.jpg/.png`)**:
+   - Recriado em estúdio (Nano Banana + `StudioCutoutV6` + otimização `250,6 KB`) fiel à foto de referência enviada (gomos/bolinhas de queijo dourado e brilhante assados na brasa em dois espetos paralelos sobre a tábua de nogueira e pano vinho, com reflexo espelhado).
+   - Descrição de `esp-queijo` ajustada em `data/cardapio.json` para `"Espetinho de queijo douradinho por fora e macio por dentro, assado na brasa."`.
+2. **Água Mineral Cristalina (`bebida-agua-mineral.png`, `83,0 KB`)**:
+   - *Causa raiz do aspecto escuro na v16*: o PNG original (`Agua.png`) tinha centro quase 100% transparente (`alpha 0..19`, extraído de fundo branco), deixando o fundo escuro do site vazar somado ao escurecimento padrão de cervejas.
+   - *Solução (`build_crystal_water_v17.ps1`)*: reconstruímos a garrafa com ótica de vidro/PET iluminado em estúdio escuro — transparência cristalina controlada (`alpha 0,27..0,36` no miolo para o brilho âmbar do bar refratar sutilmente pela água), gotículas frias em relevo 3D, filetes especulares finos nas curvas, tampa azul brilhante e reflexo limpo na mesa.
+3. **Correção Definitiva do "Site Ficando Azul" ao Navegar**:
+   - *Causa raiz*: ao clicar repetidamente em `< >` ou arrastar o mouse no Palco Desktop, o navegador selecionava a imagem de fundo `.stage-bg__img`, aplicando o destaque azul nativo do Windows (`::selection` `#0078d7`) sobre toda a tela.
+   - *Solução* (`css/reset.css`, `css/layout.css`, `index.html`): aplicamos `user-select: none`, `-webkit-user-select: none`, `-webkit-user-drag: none` e `draggable="false"` em todas as imagens, botões e contêineres do palco/fundo (`.hud`, `.hero__media`, `.stage-viewport`, `.menu-backdrop`), `img::selection { background: transparent }` e `::selection` global em âmbar suave da marca (`rgba(237, 137, 17, 0.34)`) — eliminando qualquer flash ou tela azul tanto no desktop quanto no mobile (`-webkit-tap-highlight-color: transparent`).
+
+
 
 
 

@@ -1,4 +1,4 @@
-// Gerado automaticamente a partir de data/config.json e data/cardapio.json (v16)
+// Gerado automaticamente a partir de data/config.json e data/cardapio.json (v17)
 window.TACA_FALLBACK_DATA = {
   config: {
   "brand": {
@@ -421,7 +421,7 @@ window.TACA_FALLBACK_DATA = {
         {
           "id": "esp-queijo",
           "name": "Queijo",
-          "description": "Espetinho de queijo coalho douradinho por fora e macio por dentro.",
+          "description": "Espetinho de queijo douradinho por fora e macio por dentro, assado na brasa.",
           "price": 10.0,
           "measure": "Unidade",
           "image": "assets/img/produtos-studio/recortes/espetinho-queijo.png",
