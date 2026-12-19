@@ -1,4 +1,4 @@
-// Gerado automaticamente a partir de data/config.json e data/cardapio.json (v17)
+// Gerado automaticamente a partir de data/config.json e data/cardapio.json (v17.1)
 window.TACA_FALLBACK_DATA = {
   config: {
   "brand": {
@@ -622,17 +622,19 @@ window.TACA_FALLBACK_DATA = {
         {
           "id": "beb-coca-cola",
           "name": "Coca-Cola",
-          "description": "Coca-Cola estupidamente gelada — disponível em lata 350 ml ou garrafa 1 litro.",
-          "price": 5.0,
-          "measure": "350 ml · 1 L",
+          "description": "Coca-Cola estupidamente gelada — disponível em garrafinha 210 ml, lata 350 ml, garrafa 1 litro ou 2 litros.",
+          "price": 3.5,
+          "measure": "210 ml · 350 ml · 1 L · 2 L",
           "image": "assets/img/produtos-studio/recortes/bebida-coca-cola.png",
           "cutout": true,
           "icon": "can",
           "badge": "MAIS PEDIDO",
           "badgeType": "champion",
           "variants": [
-            { "label": "Lata 350 ml", "price": 5.0, "image": "assets/img/produtos-studio/recortes/bebida-coca-cola.png" },
-            { "label": "Garrafa 1 Litro", "price": 9.0, "image": "assets/img/produtos-studio/recortes/bebida-coca-cola-1l.png" }
+            { "label": "Lata 350 ml", "price": 6.0, "image": "assets/img/produtos-studio/recortes/bebida-coca-cola.png" },
+            { "label": "Garrafinha 210 ml", "price": 3.5, "image": "assets/img/produtos-studio/recortes/bebida-coca-cola-210ml.png" },
+            { "label": "Garrafa 1 Litro", "price": 10.0, "image": "assets/img/produtos-studio/recortes/bebida-coca-cola-1l.png" },
+            { "label": "Garrafa 2 Litros", "price": 13.0, "image": "assets/img/produtos-studio/recortes/bebida-coca-cola-2l.png" }
           ]
         },
         {

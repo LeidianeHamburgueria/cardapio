@@ -665,6 +665,9 @@ Ao inspecionar diretamente os scripts e folhas de estilo do site de referência 
 3. **Correção Definitiva do "Site Ficando Azul" ao Navegar**:
    - *Causa raiz*: ao clicar repetidamente em `< >` ou arrastar o mouse no Palco Desktop, o navegador selecionava a imagem de fundo `.stage-bg__img`, aplicando o destaque azul nativo do Windows (`::selection` `#0078d7`) sobre toda a tela.
    - *Solução* (`css/reset.css`, `css/layout.css`, `index.html`): aplicamos `user-select: none`, `-webkit-user-select: none`, `-webkit-user-drag: none` e `draggable="false"` em todas as imagens, botões e contêineres do palco/fundo (`.hud`, `.hero__media`, `.stage-viewport`, `.menu-backdrop`), `img::selection { background: transparent }` e `::selection` global em âmbar suave da marca (`rgba(237, 137, 17, 0.34)`) — eliminando qualquer flash ou tela azul tanto no desktop quanto no mobile (`-webkit-tap-highlight-color: transparent`).
+4. **Atualização da Coca-Cola (`4 opções` com troca dinâmica de foto)**:
+   - Atualizamos `beb-coca-cola` (`A PARTIR DE R$ 3,50`, `210 ml · 350 ml · 1 L · 2 L`) com 4 opções em grade `2×2` e foto própria otimizada com reflexo para cada embalagem: **Lata 350 ml (`R$ 6,00`)**, **Garrafinha 210 ml (`R$ 3,50`, `bebida-coca-cola-210ml.png`)**, **Garrafa 1 Litro (`R$ 10,00`, `bebida-coca-cola-1l.png`)** e **Garrafa 2 Litros (`R$ 13,00`, `bebida-coca-cola-2l.png`)**.
+
 
 
 
